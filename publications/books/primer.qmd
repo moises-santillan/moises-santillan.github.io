@@ -1,0 +1,73 @@
+---
+title: "Mathematical Modeling for Life Sciences: A Primer"
+subtitle: "Springer Nature, 2027 · Lecture Notes on Mathematical Modelling in the Life Sciences"
+---
+
+::: book-hero
+
+<div class="cover c1"><div class="series">Lecture Notes on Mathematical Modelling in the Life Sciences</div><div class="ctitle">Mathematical Modeling for Life Sciences: A Primer</div><div class="cauthor">Moisés Santillán · 2027</div></div>
+
+<!-- To show the real cover, save it as media/books/primer.jpg and replace the <div class="cover"> above with:
+![](/media/books/primer.jpg){.cover-img} -->
+
+::: {}
+::: eyebrow
+New
+:::
+
+I wrote this book for the interdisciplinary classroom I teach at Cinvestav, where graduate students arrive with backgrounds that range from medicine to mathematics. Finding no single text that matched the needs of such a diverse group, I chose a focused set of topics that introduce mathematical thinking **through biological questions**.
+
+Each chapter starts with a clear biological question — *why don't clouds fall?*, *how fast can a bacterial population grow?*, *how does an epidemic end?* — and introduces only the mathematics needed to answer it. Population dynamics comes first, because its ideas feel intuitive to students from the exact sciences; electrophysiology and chemical kinetics follow, to show how widely the same techniques apply.
+
+Interleaved with the technical chapters are short **historical vignettes**: the invention of logarithms, Poincaré and the birth of nonlinear dynamics, Lotka and Volterra, A. V. Hill, and the physicists who helped create molecular biology. In my experience these stories motivate students and show why each idea mattered when it appeared.
+
+[Get the book (Springer)](https://doi.org/10.1007/978-3-032-29264-3){.btn .btn-primary .btn-sm} [Companion exercises on GitHub](https://github.com/moises-santillan/MathBiol-Exercises){.btn .btn-outline-primary .btn-sm}
+:::
+
+:::
+
+## Who it is for
+
+* **Students** looking for a first rigorous introduction to mathematical biology, from either side of the biology–mathematics divide.
+* **Instructors** looking for a compact course text. It grew out of my course [Mathematical Biology](../../courses/mathematical_biology.qmd), and each chapter is sized to fit a lecture or two, with exercises.
+
+## Contents
+
+::: toc-cols
+1. On the Use of Models in Science
+2. Why Don't Clouds Fall?
+3. From Ancient Math to Modern Science: The Fantastic Journey of the Exponential Function
+4. Exponential Decay
+5. Exponential Growth
+6. Local Stability Analysis
+7. On the Interconnected Origins of Statistics, Probability Theory and Population Dynamics
+8. Logistic Model
+9. Extending the Logistic Model
+10. A Brief History of Nonlinear Dynamics
+11. Local Stability Analysis in 2D Systems
+12. Historical Origin of Population Ecology
+13. Competitive Lotka–Volterra Model
+14. SIR Model
+15. A Matter of Scales
+16. Simplified SIR Model
+17. The Interdisciplinary Journey of Oscillators
+18. The Damped Harmonic Oscillator
+19. The van der Pol Oscillator
+20. The FitzHugh–Nagumo Model
+21. Frankenstein, Vitalism, and Complexity Science
+22. Quasisteady State Approximation
+23. Hematopoiesis Regulation
+24. A. V. Hill and the Origins of Modern Biophysics
+25. Ligand–Receptor Dynamics
+26. The Interdisciplinary Origins of Molecular Biology
+27. Gene Regulation
+28. Mathematical Modelling of Simple Bacterial Gene Regulatory Networks
+:::
+
+## Try it yourself
+
+Two of the models in the book can be explored interactively on this site: the [SIR epidemic model](../../explore/sir.qmd) (Chapters 14 and 16) and [synchronizing fireflies](../../explore/fireflies.qmd), a coupled-oscillator system in the spirit of Chapters 17–20.
+
+## For instructors
+
+Numerical exercises that accompany the course are available in the [MathBiol-Exercises repository](https://github.com/moises-santillan/MathBiol-Exercises). If you are adopting the book for a course and would like to share notes or suggestions, please [write to me](mailto:msantillan@cinvestav.mx).

@@ -1,0 +1,30 @@
+---
+title: Explore
+subtitle: "Small interactive models you can play with in your browser — no installation needed."
+---
+
+::: card-grid
+
+::: tile
+[]{.bi .bi-stars}
+
+#### Synchronizing fireflies
+
+Watch a swarm of fireflies fall into step, and see how ambient light can break their rhythm. Based on my research on pulse-coupled oscillators.
+
+[Open the simulation →](explore/fireflies.qmd){.stretched}
+:::
+
+::: tile
+[]{.bi .bi-virus}
+
+#### How does an epidemic end?
+
+The classic SIR model with sliders for $R_0$, the infectious period and vaccination coverage.
+
+[Open the simulation →](explore/sir.qmd){.stretched}
+:::
+
+:::
+
+These demos accompany my book [*Mathematical Modeling for Life Sciences: A Primer*](publications/books/primer.qmd) and my [course on Mathematical Biology](courses/mathematical_biology.qmd).

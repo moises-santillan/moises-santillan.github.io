@@ -1,25 +1,174 @@
 ---
 title: "Moisés Santillán"
+pagetitle: "Moisés Santillán · Mathematical modeling in the life sciences"
 image: media/photo.png
 toc: false
+page-layout: full
 about:
-  template: jolla
+  id: hero
+  template: trestles
   image-shape: rectangle
-  image-width: 10em
+  image-width: 16em
   links:
-    - text: LinkedIn
-      href: https://www.linkedin.com/in/moisés-santillán-1689181b/
-      target: _blank
-    - text: GitHub
+    - icon: mortarboard
+      text: Google Scholar
+      href: http://scholar.google.com.mx/citations?hl=en&user=GE_VKVkAAAAJ
+    - icon: person-vcard
+      text: ORCID
+      href: http://orcid.org/0000-0001-8605-7451
+    - icon: github
+      text: GitHub
       href: https://github.com/moises-santillan
-      target: _blank 
-    - text: Email
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/moisés-santillán-1689181b/
+    - icon: envelope
+      text: Email
       href: mailto:msantillan@cinvestav.mx
-    - text: Telephone
-      href: tel:+528111561740,4519"
 ---
 
-Welcome to my personal webssite. 
+::: {#hero}
 
-I am a researcher at [Cinvestav Monterrey](https://www.cinvestav.mx/monterrey), where I direct the [Quantitative Physiology Lab](https://moises-santillan.github.io/LabSite). My work focuses on integrating mathematical modeling, computational approaches, and biological data to understand complex physiological systems.
+::: eyebrow
+Professor · Cinvestav Monterrey
+:::
 
+::: hero-tagline
+I use mathematics to ask how living systems keep time, make decisions and stay in balance.
+:::
+
+I am a physicist working at the crossroads of mathematics and biology. At [Cinvestav Monterrey](https://www.cinvestav.mx/monterrey) I lead the [Quantitative Physiology Lab](https://moises-santillan.github.io/LabSite), where we combine dynamical-systems theory, stochastic processes and thermodynamics with laboratory experiments — from bacterial gene switches to the swimming of the Chagas parasite and the flashing of synchronized fireflies.
+
+I also write books and essays for students and for the general public, because I believe a good model, like a good story, should be understood by more than its author.
+
+[Read my CV](curriculum.qmd){.btn .btn-primary .btn-sm} [Browse publications](publications/papers.qmd){.btn .btn-outline-primary .btn-sm}
+
+:::
+
+---
+
+## What I work on {.section-title}
+
+::: card-grid
+
+::: tile
+[]{.bi .bi-diagram-3}
+
+#### Gene regulation & noise
+
+How do simple genetic circuits — the *lac* and *trp* operons, the phage λ switch — produce bistability, oscillations and controlled randomness?
+
+[Papers →](publications/papers.qmd#category=Gene%20regulation%20%26%20noise){.stretched}
+:::
+
+::: tile
+[]{.bi .bi-soundwave}
+
+#### Rhythms & synchronization
+
+Coupled oscillators everywhere: electronic fireflies, the segmentation clock of vertebrate embryos and circadian rhythms.
+
+[Papers →](publications/papers.qmd#category=Oscillators%20%26%20synchronization){.stretched}
+:::
+
+::: tile
+[]{.bi .bi-bug}
+
+#### Infection & cell motility
+
+Linking the swimming patterns of *Trypanosoma cruzi* to its ability to invade heart and muscle cells, with microscopy and stochastic models.
+
+[Papers →](publications/papers.qmd#category=Cell%20motility%20%26%20parasites){.stretched}
+:::
+
+::: tile
+[]{.bi .bi-heart-pulse}
+
+#### Physiology & energetics
+
+Glucose–insulin regulation, heart-failure dynamics, mitochondrial quality control and the thermodynamics of biological machines.
+
+[Papers →](publications/papers.qmd#category=Physiology%20%26%20medicine){.stretched}
+:::
+
+:::
+
+## Latest {.section-title}
+
+<ul class="latest">
+<li><span class="when">New</span><span>My new textbook, <a href="publications/books/primer.qmd"><em>Mathematical Modeling for Life Sciences: A Primer</em></a>, is out from Springer Nature.</span></li>
+<li><span class="when">2026</span><span>Joined the editorial board of <a href="https://royalsocietypublishing.org/rsfs/pages/Editorial_Board"><em>Interface Focus</em></a>.</span></li>
+<li><span class="when">2026</span><span>New paper on Ebf2 expression in motivation, reward and pain circuits of the mouse brain, in <a href="https://doi.org/10.3389/fnana.2026.1780361"><em>Frontiers in Neuroanatomy</em></a>.</span></li>
+<li><span class="when">2026</span><span>Chapter with Eder Zavala, “Quantitative Approaches in the Life Sciences”, in the Springer <a href="https://doi.org/10.1007/978-3-032-16368-4_20"><em>Handbook of Visual, Experimental and Computational Mathematics</em></a>.</span></li>
+<li><span class="when">2025</span><span>Electronic fireflies: <a href="https://doi.org/10.1016/j.chaos.2025.116377">bridging theory and experiments in pulse-coupled synchronization</a> (<em>Chaos, Solitons &amp; Fractals</em>). <a href="explore/fireflies.qmd">Try the interactive version →</a></span></li>
+</ul>
+
+## Books {.section-title}
+
+::: book-row
+
+::: book-card
+```{=html}
+<a href="publications/books/primer.html"><div class="cover c1"><div class="series">Lecture Notes on Mathematical Modelling in the Life Sciences</div><div class="ctitle">Mathematical Modeling for Life Sciences: A Primer</div><div class="cauthor">Moisés Santillán · 2027</div></div></a>
+```
+
+::: meta
+**New.** A first course built around biological questions, with historical vignettes.
+:::
+:::
+
+::: book-card
+```{=html}
+<a href="publications/books/gene-regulatory-dynamics.html"><div class="cover c2"><div class="series">Lecture Notes on Mathematical Modelling in the Life Sciences</div><div class="ctitle">Simple Mathematical Models of Gene Regulatory Dynamics</div><div class="cauthor">Mackey · Santillán · Tyran-Kamińska · Zeron · 2016</div></div></a>
+```
+
+::: meta
+From the operon concept to noise, bursting and the phage λ switch.
+:::
+:::
+
+::: book-card
+```{=html}
+<a href="publications/books/chemical-kinetics.html"><div class="cover c3"><div class="series">Lecture Notes on Mathematical Modelling in the Life Sciences</div><div class="ctitle">Chemical Kinetics, Stochastic Processes, and Irreversible Thermodynamics</div><div class="cauthor">Moisés Santillán · 2014</div></div></a>
+```
+
+::: meta
+Three ways of looking at one chemical reaction — and why they agree.
+:::
+:::
+
+:::
+
+## Essays for a wider audience {.section-title}
+
+I regularly write essays (in Spanish) on science, its history and how scientists are trained. A few favourites:
+
+::: card-grid
+
+::: tile
+#### Frankenstein, vitalismo y complejidad
+
+What Mary Shelley's novel can still teach us about life and complex systems.
+
+[Leer →](https://cinvestav.mx/Avance-y-Perspectiva/Secciones/Zona-Abierta/frankenstein-vitalismo-y-complejidad){.stretched}
+:::
+
+::: tile
+#### Física, matemáticas y música
+
+Lessons on physics and mathematics learned from playing the guitar.
+
+[Leer →](https://ayp.cinvestav.mx/fisica-matematicas-y-musica-aprendizajes-de-la-guitarra/){.stretched}
+:::
+
+::: tile
+#### Descubriendo los secretos de la enfermedad de Chagas
+
+How quantitative biology helps us understand an infection that affects millions in Latin America.
+
+[Leer →](https://ayp.cinvestav.mx/descubriendo-los-secretos-de-la-enfermedad-de-chagas/){.stretched}
+:::
+
+:::
+
+[All essays →](publications/essays.qmd)

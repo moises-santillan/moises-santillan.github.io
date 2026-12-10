@@ -24,10 +24,9 @@ By the conclusion of the term, students will possess a robust, working knowledge
 
 **Support Material**
 
-* **Numerical Excercis
-    To assist with your studies, some numerical excercises are available in this GitHub [Repository](https://github.com/moises-santillan/MathBiol-Exercises)
-
-* **Additional References**
-
+* **Textbook:** the course follows my book [*Mathematical Modeling for Life Sciences: A Primer*](../publications/books/primer.qmd) (Springer Nature, 2027), written for this class.
+* **Numerical exercises:** available in the [MathBiol-Exercises repository](https://github.com/moises-santillan/MathBiol-Exercises) on GitHub.
+* **Interactive models:** explore the [SIR epidemic model](../explore/sir.qmd) and [synchronizing fireflies](../explore/fireflies.qmd) in your browser.
+* **Additional references:**
     1. *Mathematics as a Laboratory Tool* by J. Milton and T. Ohira.
     2. *Nonlinear Dynamics and Chaos* by S. H. Strogatz.

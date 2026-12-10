@@ -4,18 +4,46 @@ project:
 
 website:
   title: "Moisés Santillán"
+  description: "Mathematical modeling, biophysics and quantitative physiology at Cinvestav Monterrey."
+  site-url: https://moises-santillan.github.io
+  open-graph: true
+  search: true
   navbar:
     left:
       - href: index.qmd
         text: Home
+      - text: Publications
+        menu:
+          - href: publications/papers.qmd
+            text: Papers
+          - href: publications/books.qmd
+            text: Books & chapters
+          - href: publications/essays.qmd
+            text: Essays (Spanish)
+      - href: courses.qmd
+        text: Teaching
+      - href: explore.qmd
+        text: Explore
       - href: curriculum.qmd
         text: CV
-      - href: publications.qmd
-        text: Publications
-      - href: courses.qmd
-        text: Courses
-  margin-header: | 
+    right:
+      - text: "Quantitative Physiology Lab"
+        href: https://moises-santillan.github.io/LabSite
+        icon: box-arrow-up-right
+      - icon: github
+        href: https://github.com/moises-santillan
+        aria-label: GitHub
+  margin-header: |
       ![](/media/cinvestav.png){width=75}
+  page-footer:
+    left: "© Moisés Santillán · Cinvestav Monterrey"
+    right:
+      - text: "Google Scholar"
+        href: http://scholar.google.com.mx/citations?hl=en&user=GE_VKVkAAAAJ
+      - text: "ORCID"
+        href: http://orcid.org/0000-0001-8605-7451
+      - text: "Lab site"
+        href: https://moises-santillan.github.io/LabSite
 
 format:
   html:
@@ -24,5 +52,3 @@ format:
       - brand
     css: styles.css
     toc: false
-
-

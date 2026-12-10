@@ -20,6 +20,7 @@ The primary goal of this course is to provide a unified conceptual framework, tr
 
 By the end of the course, students will have reinforced their mastery of thermodynamics and statistical physics. They will possess a robust toolkit for both current research and advanced academic evaluations, gaining the unique ability to apply the rigor of fundamental physics to the evolving challenges of biomedical engineering and life sciences.
 
-**Support Material**:
+**Support Material**
 
-To assist with your studies, a comprehensive set of course notes is available (in Spanish): [Notas de Termodinámica y Fisica Estadística](https://moises-santillan.github.io/TermoNotas/)
+* Course notes (in Spanish): [Notas de Termodinámica y Fisica Estadística](https://moises-santillan.github.io/TermoNotas/)
+* Further reading: my book [*Chemical Kinetics, Stochastic Processes, and Irreversible Thermodynamics*](../publications/books/chemical-kinetics.qmd) (Springer, 2014).

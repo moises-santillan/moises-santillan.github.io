@@ -1,0 +1,49 @@
+---
+title: "Simple Mathematical Models of Gene Regulatory Dynamics"
+subtitle: "M. C. Mackey, M. Santillán, M. Tyran-Kamińska and E. S. Zeron · Springer, 2016 · Lecture Notes on Mathematical Modelling in the Life Sciences"
+---
+
+::: book-hero
+
+<div class="cover c2"><div class="series">Lecture Notes on Mathematical Modelling in the Life Sciences</div><div class="ctitle">Simple Mathematical Models of Gene Regulatory Dynamics</div><div class="cauthor">Mackey · Santillán · Tyran-Kamińska · Zeron · 2016</div></div>
+
+<!-- To show the real cover, save it as media/books/gene-regulatory-dynamics.jpg and replace the <div class="cover"> above with:
+![](/media/books/gene-regulatory-dynamics.jpg){.cover-img} -->
+
+::: {}
+Jacob and Monod's operon concept transformed molecular biology, and mathematical models of it appeared almost immediately. This short monograph surveys what biomathematicians have learned since the 1960s about the dynamics of **simple bacterial operons**.
+
+We begin with the simplest situations — inducible and repressible regulation and the bistable switch — and then turn to **noise**: both extrinsic fluctuations and the intrinsic noise of transcriptional and translational bursting, treated analytically rather than only through simulation. The final part confronts the models with “messier”, real biology: the **lactose** and **tryptophan** operons of *E. coli* and the **lysis–lysogeny switch** of phage λ, three of the most thoroughly studied systems in molecular biology.
+
+The book grew out of some twenty years of joint work and is an expanded version of our review in *In Silico Biology* (2015). It is dedicated “to students everywhere: past, present, and future.”
+
+[Get the book (Springer)](https://doi.org/10.1007/978-3-319-45318-7){.btn .btn-primary .btn-sm}
+:::
+
+:::
+
+## Who it is for
+
+Researchers and graduate students in mathematics, physics and biology who want a compact, analytically minded introduction to gene-regulation dynamics and the role of noise.
+
+## Contents
+
+**Part I · Deterministic modeling techniques**
+
+1. Generic Deterministic Models of Prokaryotic Gene Regulation
+2. General Dynamic Considerations
+
+**Part II · Dealing with noise**
+
+3. Master Equation Modeling Approaches
+4. Noise Effects in Gene Regulation: Intrinsic Versus Extrinsic
+
+**Part III · Specific examples**
+
+5. The Lactose Operon
+6. The Tryptophan Operon
+7. The Lysis–Lysogeny Switch
+
+## Related papers
+
+See the [Gene regulation & noise](../papers.qmd#category=Gene%20regulation%20%26%20noise) papers, including our models of the *trp* operon (*PNAS*, 2001), the stability of phage λ lysogeny (*Biophysical Journal*, 2004) and the origin of bistability in the *lac* operon (*Biophysical Journal*, 2007).

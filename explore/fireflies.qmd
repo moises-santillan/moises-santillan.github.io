@@ -1,0 +1,147 @@
+---
+title: "Synchronizing fireflies"
+subtitle: "An interactive model of pulse-coupled oscillators"
+---
+
+In some forests of Southeast Asia and the Great Smoky Mountains, thousands of fireflies end up flashing in unison. Nobody conducts them: each insect simply nudges its internal clock forward a little whenever it sees a neighbour flash. Out of those tiny local interactions, collective rhythm emerges.
+
+Below, each dot is a firefly with its own slightly different natural rhythm. When it flashes, nearby fireflies advance their clocks. Turn up the **coupling** and watch order spread across the swarm; turn up the **ambient light** — random flashes that the fireflies mistake for their neighbours — and watch synchrony break down, just as it does for the electronic fireflies in [my 2025 paper](https://doi.org/10.1016/j.chaos.2025.116377).
+
+::: demo-frame
+
+```{ojs}
+//| echo: false
+viewof coupling = Inputs.range([0, 0.3], {value: 0.08, step: 0.005, label: "Coupling strength"})
+viewof radius = Inputs.range([0.05, 0.6], {value: 0.22, step: 0.01, label: "How far they see"})
+viewof light = Inputs.range([0, 3], {value: 0, step: 0.05, label: "Ambient light"})
+viewof spread = Inputs.range([0, 0.3], {value: 0.08, step: 0.01, label: "Frequency spread"})
+viewof nFlies = Inputs.range([20, 400], {value: 160, step: 10, label: "Number of fireflies"})
+viewof restart = Inputs.button("Restart with random clocks")
+```
+
+```{ojs}
+//| echo: false
+params = ({coupling: 0.08, radius: 0.22, light: 0, spread: 0.08})
+```
+
+```{ojs}
+//| echo: false
+{ params.coupling = coupling; params.light = light; params.radius = radius; params.spread = spread; return html``; }
+```
+
+```{ojs}
+//| echo: false
+sim = {
+  restart; // re-run on button press
+  const N = nFlies;
+  const W = 720, H = 400, PH = 70;
+  const dpr = window.devicePixelRatio || 1;
+  const canvas = document.createElement("canvas");
+  canvas.className = "firefly-canvas";
+  canvas.width = W * dpr; canvas.height = (H + PH) * dpr;
+  canvas.style.aspectRatio = `${W} / ${H + PH}`;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+
+  const x = new Float32Array(N), y = new Float32Array(N);
+  const phase = new Float32Array(N), base = new Float32Array(N), omega = new Float32Array(N), glow = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    x[i] = Math.random(); y[i] = Math.random();
+    phase[i] = Math.random();
+    base[i] = (Math.random() * 2 - 1);
+    glow[i] = 0;
+  }
+  const history = [];
+  let lastRadius = -1, neigh = [];
+  function buildNeighbours(R) {
+    neigh = Array.from({length: N}, () => []);
+    const R2 = R * R;
+    for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+      const dx = x[i] - x[j], dy = (y[i] - y[j]) * H / W;
+      if (dx * dx + dy * dy < R2) { neigh[i].push(j); neigh[j].push(i); }
+    }
+    lastRadius = R;
+  }
+
+  let running = true;
+  invalidation.then(() => running = false);
+  const dt = 1 / 60;
+
+  function step() {
+    if (lastRadius !== params.radius) buildNeighbours(params.radius);
+    for (let i = 0; i < N; i++) omega[i] = 1 + params.spread * base[i];
+    const fired = [];
+    for (let i = 0; i < N; i++) {
+      phase[i] += omega[i] * dt;
+      // ambient light: random spurious pulses
+      if (params.light > 0 && Math.random() < params.light * dt / 4) phase[i] = Math.min(1, phase[i] + 0.5 * Math.random());
+      if (phase[i] >= 1) fired.push(i);
+    }
+    // cascade of pulses within the same time step
+    const done = new Uint8Array(N);
+    while (fired.length) {
+      const i = fired.pop();
+      if (done[i]) continue;
+      done[i] = 1; phase[i] = 0; glow[i] = 1;
+      for (const j of neigh[i]) {
+        if (done[j]) continue;
+        phase[j] += (params.coupling * phase[j] + 0.25 * params.coupling) * 6 / Math.sqrt(Math.max(neigh[i].length, 1) * Math.max(neigh[j].length, 1));
+        if (phase[j] >= 1) fired.push(j);
+      }
+    }
+    let cs = 0, sn = 0;
+    for (let i = 0; i < N; i++) { cs += Math.cos(2 * Math.PI * phase[i]); sn += Math.sin(2 * Math.PI * phase[i]); glow[i] *= 0.9; }
+    const r = Math.hypot(cs, sn) / N;
+    history.push(r); if (history.length > W) history.shift();
+    return r;
+  }
+
+  function draw(r) {
+    ctx.fillStyle = "#0b1420"; ctx.fillRect(0, 0, W, H + PH);
+    for (let i = 0; i < N; i++) {
+      const g = glow[i];
+      const px = x[i] * W, py = y[i] * H;
+      if (g > 0.05) {
+        const rad = 4 + 14 * g;
+        const grd = ctx.createRadialGradient(px, py, 0, px, py, rad);
+        grd.addColorStop(0, `rgba(255, 236, 140, ${0.9 * g})`);
+        grd.addColorStop(1, "rgba(255, 236, 140, 0)");
+        ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(px, py, rad, 0, 2 * Math.PI); ctx.fill();
+      }
+      ctx.fillStyle = `rgba(${120 + 135 * g}, ${140 + 100 * g}, ${90 + 40 * g}, 1)`;
+      ctx.beginPath(); ctx.arc(px, py, 2.2, 0, 2 * Math.PI); ctx.fill();
+    }
+    // synchrony trace
+    ctx.fillStyle = "#101c2b"; ctx.fillRect(0, H, W, PH);
+    ctx.strokeStyle = "#e9c46a"; ctx.lineWidth = 1.5; ctx.beginPath();
+    history.forEach((v, k) => { const px = k, py = H + PH - 6 - v * (PH - 30); k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
+    ctx.stroke();
+    ctx.fillStyle = "#cfd8dc"; ctx.font = "12px Inter, sans-serif";
+    ctx.fillText(`Synchrony r = ${r.toFixed(2)}   (0 = disorder, 1 = perfect unison)`, 10, H + 18);
+  }
+
+  (function loop() {
+    if (!running) return;
+    const r = step(); draw(r);
+    requestAnimationFrame(loop);
+  })();
+  return canvas;
+}
+```
+
+:::
+
+### What is going on
+
+Each firefly carries an internal clock, a *phase* that runs from 0 to 1 at its own natural speed. When the phase reaches 1 the firefly flashes and starts again. Seeing a neighbour flash pushes a firefly's phase forward, more strongly the closer it already is to flashing. This rule, studied by Peskin and later by Mirollo and Strogatz, is enough to synchronize a whole population.
+
+The yellow trace at the bottom is the **order parameter** *r*: the length of the average of all the phases drawn as arrows on a circle. It is close to 0 when the flashes are scattered and close to 1 when everyone flashes together.
+
+**Things to try**
+
+* Set the coupling to zero. Nothing ever synchronizes.
+* With moderate coupling and a short sight range, look for *waves* of flashes travelling across the swarm before global order sets in.
+* Increase the frequency spread: beyond a point, the differences between individuals beat the coupling.
+* Add ambient light. Spurious flashes disrupt synchrony, and above a critical level the swarm never recovers — the phenomenon we measured with electronic fireflies.
+
+*This is a teaching simplification, not the exact model of the paper. The same mathematics of coupled oscillators is covered in Chapters 17–20 of [Mathematical Modeling for Life Sciences: A Primer](../publications/books/primer.qmd), and in the essay [Sincronización de osciladores pulsantes](https://ayp.cinvestav.mx/sincronizacion-de-osciladores-pulsantes-un-vistazo-a-los-fenomenos-emergentes/) (in Spanish).*

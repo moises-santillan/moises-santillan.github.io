@@ -1,0 +1,43 @@
+---
+title: "Chemical Kinetics, Stochastic Processes, and Irreversible Thermodynamics"
+subtitle: "Moisés Santillán · Springer, 2014 · Lecture Notes on Mathematical Modelling in the Life Sciences"
+---
+
+::: book-hero
+
+<div class="cover c3"><div class="series">Lecture Notes on Mathematical Modelling in the Life Sciences</div><div class="ctitle">Chemical Kinetics, Stochastic Processes, and Irreversible Thermodynamics</div><div class="cauthor">Moisés Santillán · 2014</div></div>
+
+<!-- To show the real cover, save it as media/books/chemical-kinetics.jpg and replace the <div class="cover"> above with:
+![](/media/books/chemical-kinetics.jpg){.cover-img} -->
+
+::: {}
+Most biological processes can be pictured as networks of chemical reactions — and those reactions can be studied in three different ways: with **deterministic chemical kinetics**, with the **chemical master equation** and Gillespie's algorithm, or with **irreversible thermodynamics**. These approaches are often taught in separate courses, and the classical results of Planck, Nernst, de Groot and Prigogine are easily forgotten in the excitement of systems biology.
+
+This book shows that the three viewpoints are complementary sides of the same dice, linked through the idea of an energy landscape, and that combining them gives a deeper understanding of how biological systems behave. The theory is built step by step, and every new piece of mathematics is immediately applied to a biological example: ion-channel gating, enzyme kinetics, receptor–ligand binding, cooperativity, **gene expression** and **ion transport across membranes**.
+
+[Get the book (Springer)](https://doi.org/10.1007/978-3-319-06689-9){.btn .btn-primary .btn-sm}
+:::
+
+:::
+
+## Who it is for
+
+Final-year undergraduates and graduate students with a solid mathematical background — physicists, mathematicians and engineers — who know some biochemistry and cell biology. It is equally useful for biologists with a working knowledge of calculus, differential equations and basic probability.
+
+## Contents
+
+::: toc-cols
+1. Brief Introduction to Chemical Kinetics
+2. Brief Introduction to Thermodynamics
+3. Different Approaches to Analyzing a Simple Chemical Reaction
+4. Molecule Synthesis and Degradation
+5. Enzymatic Reactions
+6. Receptor–Ligand Interaction
+7. Cooperativity
+8. Gene Expression and Regulation
+9. Ion Channel Dynamics and Ion Transport Across Membranes
+:::
+
+## Related teaching
+
+Much of this material feeds into my graduate course [Thermodynamics and Statistical Physics](../../courses/thermodynamics.qmd).

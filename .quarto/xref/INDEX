@@ -6,7 +6,8 @@
     "about.html": "196c7f8e"
   },
   "curriculum.qmd": {
-    "curriculum.html": "e8b0e29a"
+    "curriculum.html": "e8b0e29a",
+    "curriculum.typ": "da3a0792"
   },
   "publications/papers.qmd": {
     "papers.html": "cefb0b96"
@@ -28,5 +29,23 @@
   },
   "courses/thermodynamics.qmd": {
     "thermodynamics.html": "91aba81e"
+  },
+  "explore/fireflies.qmd": {
+    "fireflies.html": "8b8e7d09"
+  },
+  "explore/sir.qmd": {
+    "sir.html": "c9cc1fa9"
+  },
+  "explore.qmd": {
+    "explore.html": "af2e17a5"
+  },
+  "publications/books/chemical-kinetics.qmd": {
+    "chemical-kinetics.html": "17333ce8"
+  },
+  "publications/books/gene-regulatory-dynamics.qmd": {
+    "gene-regulatory-dynamics.html": "b6b19f68"
+  },
+  "publications/books/primer.qmd": {
+    "primer.html": "d8f4f7ff"
   }
 }

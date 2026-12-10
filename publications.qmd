@@ -1,8 +1,37 @@
 ---
-title: Lists of Publications
+title: Publications
 ---
 
-* [Papers](publications/papers.qmd)
-* [Books & Book Chapters](publications/books.qmd)
-* [Essays](publications/essays.qmd)
+::: card-grid
 
+::: tile
+[]{.bi .bi-journal-text}
+
+#### Papers
+
+About 90 journal papers since 1992, searchable and filterable by topic, with a short list of highlights.
+
+[Browse papers →](publications/papers.qmd){.stretched}
+:::
+
+::: tile
+[]{.bi .bi-book}
+
+#### Books & chapters
+
+Three Springer books — including the new *Mathematical Modeling for Life Sciences: A Primer* — and recent book chapters.
+
+[See the books →](publications/books.qmd){.stretched}
+:::
+
+::: tile
+[]{.bi .bi-pen}
+
+#### Essays (Spanish)
+
+Over thirty essays for a general audience on science, its history and scientific training.
+
+[Read the essays →](publications/essays.qmd){.stretched}
+:::
+
+:::

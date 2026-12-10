@@ -36,6 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-listing/list.min.js"></script>
+<script src="../site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -43,10 +45,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-733940702f92aa75cc7c694f73292297.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-eb9dcec8365befe3ef05a277f483fcc1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-733940702f92aa75cc7c694f73292297.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -74,9 +80,64 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script>
 
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-essays .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-title','listing-outlet','listing-categories',{ data: ['index'] },{ data: ['categories'] }],
+      
+      searchColumns: ["listing-title","listing-outlet","listing-categories"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-essays'] = new List('listing-essays', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Essays – Moisés Santillán">
+<meta property="og:description" content="Writing for a wider audience — on science, its history, and how scientists are made. All essays are in Spanish.">
+<meta property="og:site_name" content="Moisés Santillán">
 </head>
 
 <body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -99,17 +160,48 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="../index.html"> 
 <span class="menu-text">Home</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-publications" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Publications</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-publications">    
+        <li>
+    <a class="dropdown-item" href="../publications/papers.html">
+ <span class="dropdown-text">Papers</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../publications/books.html">
+ <span class="dropdown-text">Books &amp; chapters</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../publications/essays.html">
+ <span class="dropdown-text">Essays (Spanish)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../courses.html"> 
+<span class="menu-text">Teaching</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../explore.html"> 
+<span class="menu-text">Explore</span></a>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="../curriculum.html"> 
 <span class="menu-text">CV</span></a>
   </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../publications.html"> 
-<span class="menu-text">Publications</span></a>
+    <a class="nav-link" href="https://moises-santillan.github.io/LabSite"> <i class="bi bi-box-arrow-up-right" role="img">
+</i> 
+<span class="menu-text">Quantitative Physiology Lab</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../courses.html"> 
-<span class="menu-text">Courses</span></a>
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/moises-santillan"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -126,13 +218,14 @@ ul.task-list li input[type="checkbox"] {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar"><div class="quarto-margin-header"><div class="margin-header-item">
 <p><img src="../media/cinvestav.png" class="img-fluid" width="75"></p>
 </div></div>
-    </div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(34)</span></div><div class="category" data-category="SGlzdG9yeSUyMG9mJTIwc2NpZW5jZQ==">History of science <span class="quarto-category-count">(13)</span></div><div class="category" data-category="SWRlYXMlMjAlMjYlMjBtb2RlbHM=">Ideas &amp; models <span class="quarto-category-count">(12)</span></div><div class="category" data-category="U2NpZW5jZSUyMCUyNiUyMHNvY2lldHk=">Science &amp; society <span class="quarto-category-count">(10)</span></div></div></div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Essays</h1>
+<p class="subtitle lead">Writing for a wider audience — on science, its history, and how scientists are made. All essays are in Spanish.</p>
 </div>
 
 
@@ -149,52 +242,231 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="scientific-essays-in-spanish" class="level3">
-<h3 class="anchored" data-anchor-id="scientific-essays-in-spanish">Scientific Essays (In Spanish)</h3>
-<ul>
-<li><a href="https://cinvestav.mx/Avance-y-Perspectiva/Secciones/Zona-Abierta/frankenstein-vitalismo-y-complejidad">Frankenstein, Vitalismo y Complejidad</a></li>
-<li><a href="https://cinvestav.mx/Avance-y-Perspectiva/Noticias/relatos-fundacionales-y-futuro-del-cinvestav">Relatos fundacionales y futuro del Cinvestav</a></li>
-<li><a href="https://ayp.cinvestav.mx/sincronizacion-de-osciladores-pulsantes-un-vistazo-a-los-fenomenos-emergentes/">Sincronización de osciladores pulsantes: un vistazo a los fenómenos emergentes</a></li>
-<li><a href="https://ayp.cinvestav.mx/fisica-matematicas-y-musica-aprendizajes-de-la-guitarra/">Física, Matematicas y Música: Aprendizajes de la Guitarra</a></li>
-<li><a href="https://ayp.cinvestav.mx/descubriendo-los-secretos-de-la-enfermedad-de-chagas/">Descubriendo los secretos de la enfermedad de Chagas</a></li>
-<li><a href="https://www.revistac2.com/cual-es-el-sonido-de-un-arbol-que-cae-si-nadie-lo-escucha-como-la-ciencia-expande-nuestros-limites-cognitivos/">¿Cuál es el sonido de un árbol que cae si nadie lo escucha?: Cómo la ciencia expande nuestros límites cognitivos</a></li>
-<li><a href="https://www.revistac2.com/sobre-el-uso-de-modelos-en-ciencia/">Sobre el uso de modelos en ciencia</a></li>
-<li><a href="https://ayp.cinvestav.mx/giuseppe-levi-rigor-cientifico-y-vocacion-formativa/">Giuseppe Levi: rigor científico y vocación formativa</a></li>
-<li><a href="https://ayp.cinvestav.mx/la-travesia-interdisciplinaria-de-los-osciladores-desde-la-navegacion-transatlantica-hasta-la-neurofisiologia/">La travesía interdisciplinaria de los osciladores: desde la navegación transatlántica hasta la neurofisiología</a></li>
-<li><a href="https://ayp.cinvestav.mx/de-las-antiguas-matematicas-a-la-ciencia-moderna-el-emocionante-viaje-de-la-funcion-exponencial/">De las antiguas matematicas a la ciencia moderna el emocionante viaje de la funcion exponencial</a></li>
-<li><a href="https://ayp.cinvestav.mx/premio-nobel-de-fisiologia-o-medicina-2022/">Premio Nobel de Fisiología o Medicina 2022</a></li>
-<li><a href="https://www.revistac2.com/galileo-galilei-en-perspectiva/">Galileo Galilei en perspectiva</a></li>
-<li><a href="https://ayp.cinvestav.mx/cual-es-la-ecuacion-de-movimiento-de-una-particula-cargada-en-electrodinamica-clasica/">¿Cuál es la ecuación de movimiento de una partícula cargada en electrodinámica clásica?</a></li>
-<li><a href="https://ayp.cinvestav.mx/por-que-hacer-una-tesis/">¿Por qué hacer una tesis?</a></li>
-<li><a href="https://www.revistac2.com/oxigeno/">Oxígeno</a></li>
-<li><a href="https://ayp.cinvestav.mx/encuentros-cercanos-de-tres-tipos/">Encuentros cercanos de tres tipos</a></li>
-<li><a href="https://www.revistac2.com/los-doctorados-deben-formar-pensadores-no-solo-especialistas/">Los doctorados deben formar pensadores, no sólo especialistas</a></li>
-<li><a href="http://www.revistac2.com/como-se-forma-un-cientifico/">¿Cómo se forma un científico?</a></li>
-<li><a href="http://www.revistac2.com/un-cuento-de-cazadores/">Un cuento de cazadores</a></li>
-<li><a href="http://www.revistac2.com/que-significa-ser-un-cientifico-exitoso/">¿Qué significa ser un científico exitoso?</a></li>
-<li><a href="http://www.revistac2.com/cronobiologia/">Cronobiología</a></li>
-<li><a href="http://www.revistac2.com/la-interesante-historia-de-los-virus-come-bacterias/">La interesante historia de los virus come bacterias</a></li>
-<li><a href="http://www.revistac2.com/trabajando-en-la-interdisciplina/">Trabajando en la Interdisciplina</a></li>
-<li><a href="http://www.revistac2.com/la-importancia-de-contar-un-buen-cuento/">La importancia de contar un buen cuento</a></li>
-<li><a href="http://www.revistac2.com/bondades-microbianas/">Bondades microbianas</a></li>
-<li><a href="http://www.revistac2.com/cuestion-de-escalas/">Cuestión de escalas</a></li>
-<li><a href="http://www.revistac2.com/newton-einstein-y-el-cubismo/">Newton, Einstein y el Cubismo</a></li>
-<li><a href="http://www.revistac2.com/mariano-mozino-un-cientifico-mexicano-novohispano-injustamente-olvidado/">Mariano Moziño, un científico mexicano novohispano injustamente olvidado</a></li>
-<li><a href="http://www.revistac2.com/luz-y-vida/">Luz y vida, La influyente conferencia de Niels Bohr</a></li>
-<li><a href="http://www.revistac2.com/los-motivos-de-un-cientifico/">Los motivos de un científico</a></li>
-<li><a href="http://www.revistac2.com/sobre-la-produccion-de-carne-in-vitro/">Sobre la producción de carne in vitro</a></li>
-<li><a href="http://www.revistac2.com/se-acerca-el-fin-de-los-desayunos-con-cafe-y-cereal-con-platano/">¿Se acerca el fin de los desayunos con café y cereal con plátano?</a></li>
-<li><a href="https://miscelaneamatematica.org/download/tbl_articulos.pdf2.adde74386815d7ed.343930322e706466.pdf">De Darwin y Mendel a la Biología de Sistemas</a></li>
-<li><a href="https://www.amc.edu.mx/revistaciencia/index.php/ediciones-anteriores/7-vol-57-num-3-julio-septiembre-2006/comunicaciones-libres58/14-la-fisica-en-el-origen-de-la-biologia-molecular">La física en el origen de la biología molecular</a></li>
-</ul>
-</section>
-<section id="older-essays" class="level3">
-<h3 class="anchored" data-anchor-id="older-essays">Older Essays</h3>
+<p>Escribo con regularidad para <a href="https://ayp.cinvestav.mx/">Avance y Perspectiva</a>, la revista de divulgación del Cinvestav, y para <a href="https://www.revistac2.com/">Revista C2</a>. Aquí están reunidos esos ensayos; varios de ellos se convirtieron después en capítulos de mi libro <a href="../publications/books/primer.html"><em>Mathematical Modeling for Life Sciences: A Primer</em></a>.</p>
+<div id="listing-essays" class="quarto-listing quarto-listing-container-custom">
+<div class="listing-actions-group">
+    <div class="input-group input-group-sm quarto-listing-filter">
+      <span class="input-group-text"><i class="bi bi-search"></i></span>
+      <input type="text" class="search form-control" placeholder="Filter">
+    </div>
+</div>
+<div class="essay-grid list">
+
+<a class="essay-card" href="https://cinvestav.mx/Avance-y-Perspectiva/Secciones/Zona-Abierta/frankenstein-vitalismo-y-complejidad" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="0" data-categories="SWRlYXMlMjAlMjYlMjBtb2RlbHM=">
+  <div class="essay-title listing-title">Frankenstein, Vitalismo y Complejidad</div>
+  <div class="essay-outlet listing-outlet">Avance y Perspectiva (Cinvestav)</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">Ideas &amp; models</span></div>
+</a>
+
+<a class="essay-card" href="https://cinvestav.mx/Avance-y-Perspectiva/Noticias/relatos-fundacionales-y-futuro-del-cinvestav" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="1" data-categories="U2NpZW5jZSUyMCUyNiUyMHNvY2lldHk=">
+  <div class="essay-title listing-title">Relatos fundacionales y futuro del Cinvestav</div>
+  <div class="essay-outlet listing-outlet">Avance y Perspectiva (Cinvestav)</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">Science &amp; society</span></div>
+</a>
+
+<a class="essay-card" href="https://ayp.cinvestav.mx/sincronizacion-de-osciladores-pulsantes-un-vistazo-a-los-fenomenos-emergentes/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="2" data-categories="SWRlYXMlMjAlMjYlMjBtb2RlbHM=">
+  <div class="essay-title listing-title">Sincronización de osciladores pulsantes: un vistazo a los fenómenos emergentes</div>
+  <div class="essay-outlet listing-outlet">Avance y Perspectiva (Cinvestav)</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">Ideas &amp; models</span></div>
+</a>
+
+<a class="essay-card" href="https://ayp.cinvestav.mx/fisica-matematicas-y-musica-aprendizajes-de-la-guitarra/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="3" data-categories="SWRlYXMlMjAlMjYlMjBtb2RlbHM=">
+  <div class="essay-title listing-title">Física, Matematicas y Música: Aprendizajes de la Guitarra</div>
+  <div class="essay-outlet listing-outlet">Avance y Perspectiva (Cinvestav)</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">Ideas &amp; models</span></div>
+</a>
+
+<a class="essay-card" href="https://ayp.cinvestav.mx/descubriendo-los-secretos-de-la-enfermedad-de-chagas/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="4" data-categories="SWRlYXMlMjAlMjYlMjBtb2RlbHM=">
+  <div class="essay-title listing-title">Descubriendo los secretos de la enfermedad de Chagas</div>
+  <div class="essay-outlet listing-outlet">Avance y Perspectiva (Cinvestav)</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">Ideas &amp; models</span></div>
+</a>
+
+<a class="essay-card" href="https://www.revistac2.com/cual-es-el-sonido-de-un-arbol-que-cae-si-nadie-lo-escucha-como-la-ciencia-expande-nuestros-limites-cognitivos/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="5" data-categories="SWRlYXMlMjAlMjYlMjBtb2RlbHM=">
+  <div class="essay-title listing-title">¿Cuál es el sonido de un árbol que cae si nadie lo escucha?: Cómo la ciencia expande nuestros límites cognitivos</div>
+  <div class="essay-outlet listing-outlet">Revista C2</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">Ideas &amp; models</span></div>
+</a>
+
+<a class="essay-card" href="https://www.revistac2.com/sobre-el-uso-de-modelos-en-ciencia/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="6" data-categories="SWRlYXMlMjAlMjYlMjBtb2RlbHM=">
+  <div class="essay-title listing-title">Sobre el uso de modelos en ciencia</div>
+  <div class="essay-outlet listing-outlet">Revista C2</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">Ideas &amp; models</span></div>
+</a>
+
+<a class="essay-card" href="https://ayp.cinvestav.mx/giuseppe-levi-rigor-cientifico-y-vocacion-formativa/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="7" data-categories="SGlzdG9yeSUyMG9mJTIwc2NpZW5jZQ==">
+  <div class="essay-title listing-title">Giuseppe Levi: rigor científico y vocación formativa</div>
+  <div class="essay-outlet listing-outlet">Avance y Perspectiva (Cinvestav)</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">History of science</span></div>
+</a>
+
+<a class="essay-card" href="https://ayp.cinvestav.mx/la-travesia-interdisciplinaria-de-los-osciladores-desde-la-navegacion-transatlantica-hasta-la-neurofisiologia/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="8" data-categories="SGlzdG9yeSUyMG9mJTIwc2NpZW5jZQ==">
+  <div class="essay-title listing-title">La travesía interdisciplinaria de los osciladores: desde la navegación transatlántica hasta la neurofisiología</div>
+  <div class="essay-outlet listing-outlet">Avance y Perspectiva (Cinvestav)</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">History of science</span></div>
+</a>
+
+<a class="essay-card" href="https://ayp.cinvestav.mx/de-las-antiguas-matematicas-a-la-ciencia-moderna-el-emocionante-viaje-de-la-funcion-exponencial/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="9" data-categories="SGlzdG9yeSUyMG9mJTIwc2NpZW5jZQ==">
+  <div class="essay-title listing-title">De las antiguas matematicas a la ciencia moderna el emocionante viaje de la funcion exponencial</div>
+  <div class="essay-outlet listing-outlet">Avance y Perspectiva (Cinvestav)</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">History of science</span></div>
+</a>
+
+<a class="essay-card" href="https://ayp.cinvestav.mx/premio-nobel-de-fisiologia-o-medicina-2022/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="10" data-categories="SGlzdG9yeSUyMG9mJTIwc2NpZW5jZQ==">
+  <div class="essay-title listing-title">Premio Nobel de Fisiología o Medicina 2022</div>
+  <div class="essay-outlet listing-outlet">Avance y Perspectiva (Cinvestav)</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">History of science</span></div>
+</a>
+
+<a class="essay-card" href="https://www.revistac2.com/galileo-galilei-en-perspectiva/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="11" data-categories="SGlzdG9yeSUyMG9mJTIwc2NpZW5jZQ==">
+  <div class="essay-title listing-title">Galileo Galilei en perspectiva</div>
+  <div class="essay-outlet listing-outlet">Revista C2</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">History of science</span></div>
+</a>
+
+<a class="essay-card" href="https://ayp.cinvestav.mx/cual-es-la-ecuacion-de-movimiento-de-una-particula-cargada-en-electrodinamica-clasica/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="12" data-categories="SWRlYXMlMjAlMjYlMjBtb2RlbHM=">
+  <div class="essay-title listing-title">¿Cuál es la ecuación de movimiento de una partícula cargada en electrodinámica clásica?</div>
+  <div class="essay-outlet listing-outlet">Avance y Perspectiva (Cinvestav)</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">Ideas &amp; models</span></div>
+</a>
+
+<a class="essay-card" href="https://ayp.cinvestav.mx/por-que-hacer-una-tesis/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="13" data-categories="U2NpZW5jZSUyMCUyNiUyMHNvY2lldHk=">
+  <div class="essay-title listing-title">¿Por qué hacer una tesis?</div>
+  <div class="essay-outlet listing-outlet">Avance y Perspectiva (Cinvestav)</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">Science &amp; society</span></div>
+</a>
+
+<a class="essay-card" href="https://www.revistac2.com/oxigeno/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="14" data-categories="SWRlYXMlMjAlMjYlMjBtb2RlbHM=">
+  <div class="essay-title listing-title">Oxígeno</div>
+  <div class="essay-outlet listing-outlet">Revista C2</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">Ideas &amp; models</span></div>
+</a>
+
+<a class="essay-card" href="https://ayp.cinvestav.mx/encuentros-cercanos-de-tres-tipos/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="15" data-categories="U2NpZW5jZSUyMCUyNiUyMHNvY2lldHk=">
+  <div class="essay-title listing-title">Encuentros cercanos de tres tipos</div>
+  <div class="essay-outlet listing-outlet">Avance y Perspectiva (Cinvestav)</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">Science &amp; society</span></div>
+</a>
+
+<a class="essay-card" href="https://www.revistac2.com/los-doctorados-deben-formar-pensadores-no-solo-especialistas/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="16" data-categories="U2NpZW5jZSUyMCUyNiUyMHNvY2lldHk=">
+  <div class="essay-title listing-title">Los doctorados deben formar pensadores, no sólo especialistas</div>
+  <div class="essay-outlet listing-outlet">Revista C2</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">Science &amp; society</span></div>
+</a>
+
+<a class="essay-card" href="http://www.revistac2.com/como-se-forma-un-cientifico/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="17" data-categories="U2NpZW5jZSUyMCUyNiUyMHNvY2lldHk=">
+  <div class="essay-title listing-title">¿Cómo se forma un científico?</div>
+  <div class="essay-outlet listing-outlet">Revista C2</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">Science &amp; society</span></div>
+</a>
+
+<a class="essay-card" href="http://www.revistac2.com/un-cuento-de-cazadores/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="18" data-categories="SGlzdG9yeSUyMG9mJTIwc2NpZW5jZQ==">
+  <div class="essay-title listing-title">Un cuento de cazadores</div>
+  <div class="essay-outlet listing-outlet">Revista C2</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">History of science</span></div>
+</a>
+
+<a class="essay-card" href="http://www.revistac2.com/que-significa-ser-un-cientifico-exitoso/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="19" data-categories="U2NpZW5jZSUyMCUyNiUyMHNvY2lldHk=">
+  <div class="essay-title listing-title">¿Qué significa ser un científico exitoso?</div>
+  <div class="essay-outlet listing-outlet">Revista C2</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">Science &amp; society</span></div>
+</a>
+
+<a class="essay-card" href="http://www.revistac2.com/cronobiologia/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="20" data-categories="SGlzdG9yeSUyMG9mJTIwc2NpZW5jZQ==">
+  <div class="essay-title listing-title">Cronobiología</div>
+  <div class="essay-outlet listing-outlet">Revista C2</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">History of science</span></div>
+</a>
+
+<a class="essay-card" href="http://www.revistac2.com/la-interesante-historia-de-los-virus-come-bacterias/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="21" data-categories="SGlzdG9yeSUyMG9mJTIwc2NpZW5jZQ==">
+  <div class="essay-title listing-title">La interesante historia de los virus come bacterias</div>
+  <div class="essay-outlet listing-outlet">Revista C2</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">History of science</span></div>
+</a>
+
+<a class="essay-card" href="http://www.revistac2.com/trabajando-en-la-interdisciplina/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="22" data-categories="U2NpZW5jZSUyMCUyNiUyMHNvY2lldHk=">
+  <div class="essay-title listing-title">Trabajando en la Interdisciplina</div>
+  <div class="essay-outlet listing-outlet">Revista C2</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">Science &amp; society</span></div>
+</a>
+
+<a class="essay-card" href="http://www.revistac2.com/la-importancia-de-contar-un-buen-cuento/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="23" data-categories="SWRlYXMlMjAlMjYlMjBtb2RlbHM=">
+  <div class="essay-title listing-title">La importancia de contar un buen cuento</div>
+  <div class="essay-outlet listing-outlet">Revista C2</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">Ideas &amp; models</span></div>
+</a>
+
+<a class="essay-card" href="http://www.revistac2.com/bondades-microbianas/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="24" data-categories="SWRlYXMlMjAlMjYlMjBtb2RlbHM=">
+  <div class="essay-title listing-title">Bondades microbianas</div>
+  <div class="essay-outlet listing-outlet">Revista C2</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">Ideas &amp; models</span></div>
+</a>
+
+<a class="essay-card" href="http://www.revistac2.com/cuestion-de-escalas/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="25" data-categories="SWRlYXMlMjAlMjYlMjBtb2RlbHM=">
+  <div class="essay-title listing-title">Cuestión de escalas</div>
+  <div class="essay-outlet listing-outlet">Revista C2</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">Ideas &amp; models</span></div>
+</a>
+
+<a class="essay-card" href="http://www.revistac2.com/newton-einstein-y-el-cubismo/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="26" data-categories="SGlzdG9yeSUyMG9mJTIwc2NpZW5jZQ==">
+  <div class="essay-title listing-title">Newton, Einstein y el Cubismo</div>
+  <div class="essay-outlet listing-outlet">Revista C2</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">History of science</span></div>
+</a>
+
+<a class="essay-card" href="http://www.revistac2.com/mariano-mozino-un-cientifico-mexicano-novohispano-injustamente-olvidado/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="27" data-categories="SGlzdG9yeSUyMG9mJTIwc2NpZW5jZQ==">
+  <div class="essay-title listing-title">Mariano Moziño, un científico mexicano novohispano injustamente olvidado</div>
+  <div class="essay-outlet listing-outlet">Revista C2</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">History of science</span></div>
+</a>
+
+<a class="essay-card" href="http://www.revistac2.com/luz-y-vida/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="28" data-categories="SGlzdG9yeSUyMG9mJTIwc2NpZW5jZQ==">
+  <div class="essay-title listing-title">Luz y vida, La influyente conferencia de Niels Bohr</div>
+  <div class="essay-outlet listing-outlet">Revista C2</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">History of science</span></div>
+</a>
+
+<a class="essay-card" href="http://www.revistac2.com/los-motivos-de-un-cientifico/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="29" data-categories="U2NpZW5jZSUyMCUyNiUyMHNvY2lldHk=">
+  <div class="essay-title listing-title">Los motivos de un científico</div>
+  <div class="essay-outlet listing-outlet">Revista C2</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">Science &amp; society</span></div>
+</a>
+
+<a class="essay-card" href="http://www.revistac2.com/sobre-la-produccion-de-carne-in-vitro/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="30" data-categories="U2NpZW5jZSUyMCUyNiUyMHNvY2lldHk=">
+  <div class="essay-title listing-title">Sobre la producción de carne in vitro</div>
+  <div class="essay-outlet listing-outlet">Revista C2</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">Science &amp; society</span></div>
+</a>
+
+<a class="essay-card" href="http://www.revistac2.com/se-acerca-el-fin-de-los-desayunos-con-cafe-y-cereal-con-platano/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="31" data-categories="U2NpZW5jZSUyMCUyNiUyMHNvY2lldHk=">
+  <div class="essay-title listing-title">¿Se acerca el fin de los desayunos con café y cereal con plátano?</div>
+  <div class="essay-outlet listing-outlet">Revista C2</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">Science &amp; society</span></div>
+</a>
+
+<a class="essay-card" href="https://miscelaneamatematica.org/download/tbl_articulos.pdf2.adde74386815d7ed.343930322e706466.pdf" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="32" data-categories="SGlzdG9yeSUyMG9mJTIwc2NpZW5jZSUyQ0lkZWFzJTIwJTI2JTIwbW9kZWxz">
+  <div class="essay-title listing-title">De Darwin y Mendel a la Biología de Sistemas</div>
+  <div class="essay-outlet listing-outlet">Miscelánea Matemática</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">History of science</span><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">Ideas &amp; models</span></div>
+</a>
+
+<a class="essay-card" href="https://www.amc.edu.mx/revistaciencia/index.php/ediciones-anteriores/7-vol-57-num-3-julio-septiembre-2006/comunicaciones-libres58/14-la-fisica-en-el-origen-de-la-biologia-molecular" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-index="33" data-categories="SGlzdG9yeSUyMG9mJTIwc2NpZW5jZQ==">
+  <div class="essay-title listing-title">La física en el origen de la biología molecular</div>
+  <div class="essay-outlet listing-outlet">Ciencia (Academia Mexicana de Ciencias)</div>
+  <div class="pub-tags" style="margin-top:.4rem"><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f">History of science</span></div>
+</a>
+
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+<section id="older-essays-print-only" class="level2">
+<h2 class="anchored" data-anchor-id="older-essays-print-only">Older essays (print only)</h2>
 <ol type="1">
 <li><strong>M. Santillán</strong> (2000) Galileo Galilei en perspectiva, <em>Investigación Hoy</em> <strong>96:</strong> 49-55</li>
 <li><strong>M. Santillán</strong> (2002) Perspectiva histórica de la educación superior: reflexiones sobre su situación en México, <em>Bol. Soc. Mex. Fís.</em> <strong>16:</strong> 27-35</li>
 <li><strong>M. Santillán</strong> (2008) La biología de sistemas, un nuevo paradigma en biología, <em>Conversus</em> <strong>69:</strong> 12-14</li>
 </ol>
+
 
 
 </section>
@@ -273,7 +545,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/moises-santillan\.github\.io");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -677,6 +949,35 @@ ul.task-list li input[type="checkbox"] {
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© Moisés Santillán · Cinvestav Monterrey</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="http://scholar.google.com.mx/citations?hl=en&amp;user=GE_VKVkAAAAJ">
+<p>Google Scholar</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="http://orcid.org/0000-0001-8605-7451">
+<p>ORCID</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://moises-santillan.github.io/LabSite">
+<p>Lab site</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
 
 
 

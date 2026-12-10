@@ -36,6 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-listing/list.min.js"></script>
+<script src="../site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -43,10 +45,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-733940702f92aa75cc7c694f73292297.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-eb9dcec8365befe3ef05a277f483fcc1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-733940702f92aa75cc7c694f73292297.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -74,9 +80,64 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script>
 
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-all-papers .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-title','listing-author','listing-venue','listing-date','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] }],
+      
+      searchColumns: ["listing-title","listing-authors","listing-year","listing-date","listing-venue","listing-categories","listing-type"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-all-papers'] = new List('listing-all-papers', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Papers – Moisés Santillán">
+<meta property="og:description" content="Around 90 journal papers since 1992. Search by keyword, or filter by topic using the list on the right.">
+<meta property="og:site_name" content="Moisés Santillán">
 </head>
 
 <body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -99,17 +160,48 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="../index.html"> 
 <span class="menu-text">Home</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-publications" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Publications</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-publications">    
+        <li>
+    <a class="dropdown-item" href="../publications/papers.html">
+ <span class="dropdown-text">Papers</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../publications/books.html">
+ <span class="dropdown-text">Books &amp; chapters</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../publications/essays.html">
+ <span class="dropdown-text">Essays (Spanish)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../courses.html"> 
+<span class="menu-text">Teaching</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../explore.html"> 
+<span class="menu-text">Explore</span></a>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="../curriculum.html"> 
 <span class="menu-text">CV</span></a>
   </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../publications.html"> 
-<span class="menu-text">Publications</span></a>
+    <a class="nav-link" href="https://moises-santillan.github.io/LabSite"> <i class="bi bi-box-arrow-up-right" role="img">
+</i> 
+<span class="menu-text">Quantitative Physiology Lab</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../courses.html"> 
-<span class="menu-text">Courses</span></a>
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/moises-santillan"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -126,13 +218,14 @@ ul.task-list li input[type="checkbox"] {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar"><div class="quarto-margin-header"><div class="margin-header-item">
 <p><img src="../media/cinvestav.png" class="img-fluid" width="75"></p>
 </div></div>
-    </div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(88)</span></div><div class="category" data-category="Q2VsbCUyMG1vdGlsaXR5JTIwJTI2JTIwcGFyYXNpdGVz">Cell motility &amp; parasites <span class="quarto-category-count">(11)</span></div><div class="category" data-category="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==">Gene regulation &amp; noise <span class="quarto-category-count">(34)</span></div><div class="category" data-category="TWljcm9iaWFsJTIwZWNvbG9neQ==">Microbial ecology <span class="quarto-category-count">(4)</span></div><div class="category" data-category="T3NjaWxsYXRvcnMlMjAlMjYlMjBzeW5jaHJvbml6YXRpb24=">Oscillators &amp; synchronization <span class="quarto-category-count">(12)</span></div><div class="category" data-category="UGVyc3BlY3RpdmVzJTIwJTI2JTIwaGlzdG9yeQ==">Perspectives &amp; history <span class="quarto-category-count">(7)</span></div><div class="category" data-category="UGh5c2lvbG9neSUyMCUyNiUyMG1lZGljaW5l">Physiology &amp; medicine <span class="quarto-category-count">(13)</span></div><div class="category" data-category="VGhlcm1vZHluYW1pY3MlMjAlMjYlMjBlbmVyZ2V0aWNz">Thermodynamics &amp; energetics <span class="quarto-category-count">(21)</span></div></div></div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Papers</h1>
+<p class="subtitle lead">Around 90 journal papers since 1992. Search by keyword, or filter by topic using the list on the right.</p>
 </div>
 
 
@@ -149,161 +242,1126 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="journal-papers" class="level3">
-<h3 class="anchored" data-anchor-id="journal-papers">Journal Papers</h3>
-<section id="section" class="level4">
-<h4 class="anchored" data-anchor-id="section">2025</h4>
-<ol type="1">
-<li><strong>Moisés Santillán</strong> (2025) Pulse-Coupled Oscillator Synchronization: Bridging Theory and Experiments with Electronic Firefly, <em>Chaos Solitons and Fractals</em>, <strong>196:</strong> 116377 <a href="https://doi.org/10.1016/j.chaos.2025.116377">DOI: 10.1016/j.chaos.2025.116377</a></li>
-</ol>
+<p>Citation counts are kept up to date on my <a href="http://scholar.google.com.mx/citations?hl=en&amp;user=GE_VKVkAAAAJ">Google Scholar</a> and <a href="https://www.scopus.com/authid/detail.uri?authorId=7003555999">Scopus</a> profiles.</p>
+<section id="selected-publications" class="level2">
+<h2 class="anchored" data-anchor-id="selected-publications">Selected publications</h2>
+<div class="selected-pub">
+<p><strong>Why the lysogenic state of phage λ is so stable</strong></p>
+<div class="why">
+<p>A virus that hides inside a bacterium can stay dormant for millions of generations — its “off” state is more stable than its own genome. We showed that cooperative binding of the cI repressor at two distant DNA regions explains this: under normal conditions the lytic (“kill the host”) state simply does not exist, and appears only when cI is actively degraded.</p>
+</div>
+<div class="ref">
+<p>M. Santillán and M. C. Mackey (2004) <em>Biophysical Journal</em> 86: 75–84 · <a href="https://doi.org/10.1016/S0006-3495(04)74085-0">DOI</a></p>
+</div>
+</div>
+<div class="selected-pub">
+<p><strong>Dynamic regulation of the tryptophan operon</strong></p>
+<div class="why">
+<p>Bacteria control how much tryptophan they make through three overlapping feedback loops. Our model included all of them, plus the time delays of transcription and translation, and reproduced experiments on normal and mutant <em>E. coli</em> — showing that the redundancy lets cells respond to both fast and slow changes in demand.</p>
+</div>
+<div class="ref">
+<p>M. Santillán and M. C. Mackey (2001) <em>Proceedings of the National Academy of Sciences USA</em> 98: 1364–1369 · <a href="https://doi.org/10.1073/pnas.98.4.1364">DOI</a></p>
+</div>
+</div>
+<div class="selected-pub">
+<p><strong>Electronic fireflies: synchronization from theory to experiment</strong></p>
+<div class="why">
+<p>We built networks of flashing electronic “fireflies” and showed how external light can break their synchrony beyond a critical threshold. A minimal model inspired by laser theory reproduces complete and partial synchronization, bistability and explosive synchronization. <a href="../explore/fireflies.html">Play with fireflies →</a></p>
+</div>
+<div class="ref">
+<p>M. Santillán (2025) <em>Chaos, Solitons &amp; Fractals</em> 196: 116377 · <a href="https://doi.org/10.1016/j.chaos.2025.116377">DOI</a></p>
+</div>
+</div>
+<div class="selected-pub">
+<p><strong>How the Chagas parasite infects heart and muscle cells</strong></p>
+<div class="why">
+<p><em>Trypanosoma cruzi</em> invades heart cells far more effectively over time than skeletal-muscle cells, even though initial invasion rates are similar. Combining infection experiments with cellular-automata models, we found evidence that direct cell-to-cell transmission may contribute to cardiac pathology.</p>
+</div>
+<div class="ref">
+<p>J. M. E. Contreras-Ortiz, D. Hernández-Mendoza, C. Márquez-Dueñas, R. Manning-Cela and M. Santillán (2024) <em>PLOS Neglected Tropical Diseases</em> 18: e0012288 · <a href="https://doi.org/10.1371/journal.pntd.0012288">DOI</a></p>
+</div>
+</div>
+<div class="selected-pub">
+<p><strong>Swimming patterns predict how well a parasite invades</strong></p>
+<div class="why">
+<p>By tracking individual <em>T. cruzi</em> trypomastigotes, we found that the way they move is correlated with how efficiently they invade host cells in vitro — a link between cell motility and infectivity.</p>
+</div>
+<div class="ref">
+<p>J. A. Arias-del-Ángel, J. M. Santana-Solano, M. Santillán and R. G. Manning-Cela (2020) <em>Scientific Reports</em> 10: 15894 · <a href="https://doi.org/10.1038/s41598-020-72604-4">DOI</a></p>
+</div>
+</div>
 </section>
-<section id="section-1" class="level4">
-<h4 class="anchored" data-anchor-id="section-1">2023-2024</h4>
-<ol type="1">
-<li>José María Eloy Contreras-Ortiz, Daniel Hernández-Mendoza, Claudia Márquez-Dueñas, Rebeca Manning-Cela and <strong>Moisés Santillán</strong> (2024) In vitro characterization of <em>Trypanosoma cruzi</em> infection dynamics in skeletal and cardiac myotubes models suggests a potential cell-to-cell transmission in mediating cardiac pathology, <em>PLOS Neglected Tropical Diseases</em>, <strong>18(6)</strong> e0012288 <a href="https://doi.org/10.1371/journal.pntd.0012288">DOI: 10.1371/journal.pntd.0012288</a></li>
-<li>Gemma Fernández-Mendoza G, Abraham Méndez-Fernández, Hugo J. Alves-Figueiredo, Gerardo García-Rivas and <strong>Moisés Santillán</strong> (2023) Exploring the Mechanisms Underlying Stroke Volume Variability Reduction in a Murine Model of Heart Failure with Reduced Ejection Fraction, <em>PLOS ONE</em>, <strong>18(10):</strong> e0292687. <a href="https://doi.org/10.1371/journal.pone.0292687">DOI: 10.1371/journal.pone.0292687</a></li>
-<li>Ángel J. Zamora-Ramírez and <strong>Moisés Santillán</strong> (2023) Effects of fission and mitophagy on mitochondrial functionality under accelerated damage conditions: A mathematical modeling approach, <em>Frontiers in Applied Mathematics and Statistics</em>, <strong>9:</strong> 1082928. <a href="https://doi.org/10.3389/fams.2023.1082928">DOI: 10.3389/fams.2023.1082928</a></li>
-<li>González-Ayala, Antonio Calvo-Hernández and <strong>Moisés Santillán</strong> (2023) Thermodynamic performance of coupled enzymatic reactions: a chemical kinetics model for analyzing cotransporters, ion pumps, and ATP synthases, <em>Biophysical Chemistry</em>, <strong>293:</strong> 106932. <a href="https://doi.org/10.1016/j.bpc.2022.106932">DOI: 10.1016/j.bpc.2022.106932</a></li>
-</ol>
-</section>
-<section id="section-2" class="level4">
-<h4 class="anchored" data-anchor-id="section-2">2021-2022</h4>
-<ol type="1">
-<li><strong>Moisés Santillán</strong> (2022) Systems Biology, <em>Elsevier Reference Collection in Life Sciences</em>, <a href="https://doi.org/10.1016/B978-0-12-822563-9.00087-1">DOI: 10.1016/B978-0-12-822563-9.00087-1</a></li>
-<li>Diego A. Castro-López, Luis E. González-de-la-Vara, <strong>Moisés Santillán</strong> and Agustino Martínez-Antonio (2022) A molecular dynamic model of tryptophan overproduction in <em>Escherichia coli</em>, <em>Fermentation</em>, <strong>8(10):</strong> 560. <a href="https://doi.org/10.3390/fermentation8100560">DOI: 10.3390/fermentation8100560</a></li>
-<li>Humberto Reyes-Pardo, Daniel P. Sánchez-Herrera, and <strong>Moisés Santillán</strong> (2022) On the effects of diabetes mellitus on the mechanical properties of DRG sensory neurons and their possible relation with diabetic neuropathy, <em>Physical Biology</em>, <strong>19(4):</strong> 046002. <a href="https://doi.org/10.1088/1478-3975/ac6722">DOI: 10.1088/1478-3975/ac6722</a></li>
-<li>Marc R. Roussel, <strong>Moisés Santillán</strong> (2022) Biochemical Problems, Mathematical Solutions, <em>AIMS Mathematics</em>, <strong>7(4)</strong>: 5662-5669. <a href="https://doi.org/10.3934/math.2022313">DOI: 10.3934/math.2022313</a></li>
-<li>J. Pantoja-Hernández, Víctor F. Breña-Medina, <strong>M. Santillán</strong> (2021) Hybrid reaction-diffusion and clock-and-wavefront model for the arrest of oscillations in the somitogenesis segmentation clock. <em>Chaos</em> <strong>31(6):</strong> 063107 <a href="https://doi.org/10.1063/5.0045460">DOI: 10.1063/5.0045460</a>.</li>
-<li>J. Pantoja-Hernández and <strong>M. Santillán</strong> (2021) Segmentation-clock synchronization in circular-lattice networks of embryonic presomitic-mesoderm cells. <em>AIMS Mathematics</em> <strong>6(6):</strong> 5817-5836 <a href="https://doi.org/10.3934/math.2021344">DOI: 10.3390/math6065817</a></li>
-</ol>
-</section>
-<section id="section-3" class="level4">
-<h4 class="anchored" data-anchor-id="section-3">2019-2020</h4>
-<ol type="1">
-<li>J. A. Arias-Del-Angel, J. M. Santana-Solano, <strong>M. Santillán</strong>, R. G. Manning-Cela (2020) Motility patterns of Trypanosoma cruzi trypomastigotes correlate with the efficiency of parasite invasion in vitro. <em>Scientific Reports</em> <strong>10:</strong> 15894 <a href="https://doi.org/10.1038/s41598-020-72604-4">DOI: 10.1038/s41598-020-72604-4</a></li>
-<li>J. A. Arias-Del-Angel, R. G. Manning-Cela, <strong>M. Santillán</strong> (2020) Dynamics of mammalian cell infection by T. cruzi trypomastigotes. <em>Frontiers in Microbiology</em> <strong>11:</strong> 559660 <a href="https://doi.org/10.3389/fmicb.2020.559660">DOI: 10.3389/fmicb.2020.559660</a></li>
-<li>J. G. Guerrero and <strong>M. Santillán</strong> (2020) Crosstalk between the circadian clock and the mTORC1 pathway. <em>Journal of Theoretical Biology</em> <strong>501:</strong> 110360 <a href="https://doi.org/10.1016/j.jtbi.2020.110360">DOI: 10.1016/j.jtbi.2020.110360</a></li>
-<li>O. A. Gallardo Navarro and <strong>M. Santillán</strong> (2019) Three-way interactions in an artificial community of bacterial strains directly isolated from the environment and their effect on the system population dynamics, <em>Frontiers in Microbiology</em> <strong>10:</strong> 2555 <a href="https://doi.org/10.3389/fmicb.2019.02555">DOI: 10.3389/fmicb.2019.02555</a></li>
-<li>L. Sánchez-Gómez, A. Guerrero-Hernández, and <strong>M. Santillán</strong> (2019) Polymerization of sarcoplasmic-reticulum calcium-binding proteins might explain observed reticulum kinetics-on-demand behavior, <em>Journal of Theoretical Biology</em> <strong>482:</strong> 109986 <a href="https://doi.org/10.1016/j.jtbi.2019.08.017">DOI: 10.1016/j.jtbi.2019.08.017</a></li>
-<li>A. Vázquez-Jiménez, <strong>M. Santillán</strong>, and J. Rodríguez-González (2019) Characterization of intrinsic and extrinsic noise effects in positively regulated genes, <em>Journal of Biological Systems</em> <strong>27(3):</strong> 383-398 <a href="http://dx.doi.org/10.1142/S0218339019500165">DOI: 10.1142/S0218339019500165</a></li>
-<li>L. Diambra and <strong>M. Santillán</strong> (2019) Editorial: Emergent Effects of Noise in Biology: From Gene Expression to Cell Motility, <em>Frontiers in Physics</em> <strong>7:</strong> 83 <a href="https://doi.org/10.3389/fphy.2019.00083">DOI: 10.3389/fphy.2019.00083</a></li>
-<li>D. I. Ororzco-Gómez, J. E. Sosa-Hernández, O. A. Gallardo-Navarro, J. Santana-Solano, and <strong>M. Santillán</strong> (2019) Bistable behavior and medium-dependent post-translational regulation of the tryptophanase operon regulatory pathway in <em>Escherichia coli</em>. <em>Scientific Reports</em> <strong>9(1):</strong> 5451 <a href="http://doi.org/10.1038/s41598-019-41856-0">DOI: 10.1038/s41598-019-41856-0</a></li>
-<li>O. Díaz-Hernández, E. Ramírez-Álvarez, A. Flores-Rosas, C. Enríquez-Flores, <strong>M. Santillán</strong>, P. Padilla-Longoria, and G. Escalera-Santos (2019) Amplitude death induced by intrinsic noise in a system of three coupled stochastic Brusselators, <em>Journal of Computational and Nonlinear Dynamics</em> <strong>14(4):</strong> 041004 <a href="http://doi.org/10.1115/1.4042322">DOI: 10.1115/1.4042322</a></li>
-</ol>
-</section>
-<section id="section-4" class="level4">
-<h4 class="anchored" data-anchor-id="section-4">2017-2018</h4>
-<ol type="1">
-<li>J. González-Ayala, <strong>M. Santillán</strong>, I. Reyes-Ramírez, M. Jesús-Santos, A. Calvo-Hernández, and J. M. Mateos-Roco (2018) Optimization and Stability of Heat Engines: The Role of Entropy Evolution, <em>Entropy</em> <strong>20(11):</strong> 865 <a href="https://doi.org/10.3390/e20110865">DOI: 10.3390/e20110865</a></li>
-<li>J. González-Ayala, <strong>M. Santillán</strong>, I. Reyes-Ramírez, and A. Calvo-Hernández (2018) Link between optimization and local stability of a low dissipation heat engine: dynamic and energetic behaviors, <em>Physical Review E</em> <strong>98:</strong> 032142 <a href="http://dx.doi.org/10.1103/PhysRevE.98.032142">DOI: 10.1103/PhysRevE.98.032142</a></li>
-<li><strong>M. Santillán</strong> (2018) Synchronization dynamics of two mutually coupled 555-IC based electronic oscillators, <em>Revista Mexicana de Física</em> <strong>64:</strong> 107-115 <a href="https://doi.org/10.31349/RevMexFis.64.107">DOI: 10.31349/RevMexFis.64.107</a></li>
-<li>A. Vázquez-Jiménez, <strong>M. Santillán</strong>, and J. Rodríguez-González (2017) How the extrinsic noise in gene expression can be controlled? <em>IFAC-PapersOnline 50: 15092-15096</em> <a href="https://doi.org/10.1016/j.ifacol.2017.08.2236">DOI: 10.1016/j.ifacol.2017.08.2236</a></li>
-<li>I. Reyes-Ramírez, J. González-Ayala, A. Calvo-Hernández, and <strong>M. Santillán</strong> (2017) Local stability analysis of a low dissipation heat engine working at maximum power output, <em>Physical Review E</em> <strong>96:</strong> 042128 <a href="https://doi.org/10.1103/PhysRevE.96.042128">DOI: 10.1103/PhysRevE.96.042128</a></li>
-<li>J. E. Sosa-Hernández, <strong>M. Santillán</strong>, and J. Santana-Solano (2017) Motility of <em>Escherichia coli</em> in a quasi-two-dimensional porous medium, <em>Physical Review E</em> <strong>95:</strong> 032404 <a href="https://doi.org/10.1103/PhysRevE.95.032404">DOI: 10.1103/PhysRevE.95.032404</a></li>
-</ol>
-</section>
-<section id="section-5" class="level4">
-<h4 class="anchored" data-anchor-id="section-5">2015-2016</h4>
-<ol type="1">
-<li><strong>M. Santillán</strong> (2016) Periodic forcing of a 555-IC based electronic oscillator in the strong coupling limit, <em>International Journal of Bifurcation and Chaos</em> <strong>26:</strong> 1630007 <a href="http://dx.doi.org/10.1142/S021812741630007X">DOI: 10.1142/S021812741630007X</a></li>
-<li>E. Sosa-Hernández, G. Ballestero-Rodea, J. A. Arias-del-Angel, D. Dévora-Canales, R. Manning-Cela, J. Santana-Solano, and <strong>M. Santillán</strong> (2015) Experimental and mathematical-modeling characterization of <em>Trypanosoma cruzi</em> epimastigote motility, <em>PLoS ONE</em> <strong>10:</strong> e0142478 <a href="http://dx.doi.org/10.1371/journal.pone.0142478">DOI: 10.1371/journal.pone.0142478</a></li>
-<li>N. C. Pérez-Rosas, N. L. Gómez-Viquez, A. Dagnino-Acosta, <strong>M. Santillán</strong>, and A. Guerrero-Hernández (2015) Kinetics on demand is a simple mathematical solution that fits recorded caffeine-induced luminal SR Ca2+ changes in smooth muscle cells, <em>PLoS ONE</em> <strong>10:</strong> e0138195 <a href="http://dx.doi.org/10.1371/journal.pone.0138195">DOI: 10.1371/journal.pone.0138195</a></li>
-<li>R. Zapién-Campos, G. Olmedo-Alvarez and <strong>M. Santillán</strong> (2015) Antagonistic interactions are sufficient to explain self-assemblage of bacterial communities in a homogeneous environment: a computational modeling approach, <em>Frontiers in Microbiology</em> <strong>6:</strong> 489 <a href="http://dx.doi.org/10.3389/fmicb.2015.00489">DOI: 10.3389/fmicb.2015.00489</a></li>
-<li>M. C. Mackey, <strong>M. Santillán</strong>, M. Tyran-Kamińska, and E. S. Zeron (2015) The utility of simple mathematical models in understanding gene regulatory dynamics, <em>In Silico Biol.</em> <strong>12:</strong> 22-53 <a href="http://dx.doi.org/10.3233/ISB-140463">DOI: 10.3233/ISB-140463</a></li>
-</ol>
-</section>
-<section id="section-6" class="level4">
-<h4 class="anchored" data-anchor-id="section-6">2013-2014</h4>
-<ol type="1">
-<li>R. S. Pérez-Alfaro, <strong>M. Santillán</strong>, E. Galán-Vázquez, and A. Martínez-Antonio (2014) Regulatory switches for hierarchichal use of carbon sources in <em>E. coli</em>, <em>Network Biology</em> <strong>4:</strong> 95-108</li>
-<li>M. Reséndiz-Antonio and <strong>M. Santillán</strong> (2014) On the dynamical vs.&nbsp;thermodynamical performance of a beta-type Stirling engine, <em>Phys. A</em> <strong>409:</strong> 162-174 <a href="http://dx.doi.org/10.1016/j.physa.2014.04.040">DOI: 10.1016/j.physa.2014.04.040</a></li>
-<li>E. Salazar-Cavazos and <strong>M. Santillán</strong> (2014) Optimal performance of the tryptophan operon of <em>E. coli</em>: a stochastic, dynamical, mathematical-modeling approach, <em>Bull. Math. Biol.</em> <strong>76:</strong> 314-334 <a href="http://dx.doi.org/10.1007/s11538-013-9920-8">DOI: 10.1007/s11538-013-9920-8</a></li>
-<li>M. C. Mackey and <strong>M. Santillán</strong> (2013) Andrew Fielding Huxley (1917-2012), <em>Notices of the AMS</em> <strong>576:</strong> 576-584 <a href="http://dx.doi.org/10.1090/noti998">DOI: 10.1090/noti998</a></li>
-<li><strong>M. Santillán</strong> and H. Qian (2013) Stochastic thermodynamics across scales: emergent inter-attractoral discrete Markov jump process and its underlying continuous diffusion, <em>Physica A</em> <strong>392:</strong> 123-135 <a href="http://dx.doi.org/10.1016/j.physa.2012.08.019">DOI: 10.1016/j.physa.2012.08.019</a></li>
-<li>R.-A. Pérez-Gutiérrez, V. López-Ramírez, A. Islas, L. D. Alcaraz, I. Hernandez-González, B. C. Luna Olivera, <strong>M. Santillán</strong>, L. Eguiarte, V. Souza, M. Travisano, and G. Olmedo-Alvarez (2013) Antagonism influences assembly of a Bacillus guild in a local community and is depicted as a food-chain network, <em>ISME J.</em> <strong>7:</strong> 487-497 <a href="http://dx.doi.org/10.1038/ismej.2012.119">DOI: 10.1038/ismej.2012.119</a></li>
-</ol>
-</section>
-<section id="section-7" class="level4">
-<h4 class="anchored" data-anchor-id="section-7">2011-2012</h4>
-<ol type="1">
-<li>A. Martínez-Antonio, D. A. Velázquez-Ramírez, J. Sánchez-Mondragón, and <strong>M. Santillán</strong> (2012) Hierarchical dynamics of a transcription factor network in <em>E. coli</em>, <em>Molec. Biosys.</em> <strong>8:</strong> 2932-2936 <a href="http://dx.doi.org/10.1039/c2mb25236h">DOI: 10.1039/c2mb25236h</a></li>
-<li>C. Zamora-Chimal, <strong>M. Santillán</strong>, and J. Rodríguez-González (2012) Influence of the feedback loops in the <em>trp</em> operon of <em>B. subtilis</em> on the system dynamic response and noise amplitude, <em>J. Theor. Biol.</em> <strong>317:</strong> 119-131 <a href="http://dx.doi.org/10.1016/j.jtbi.2012.06.014">DOI: 10.1016/j.jtbi.2012.06.014</a></li>
-<li>L. U. Aguilera, B. E. Galindo, D. Sánchez, and <strong>M. Santillán</strong> (2012) What is the core oscillator in the speract-activated pathway of the <em>Strongylocentrotus purpuratus</em> sperm flagellum? <em>Biophys J.</em> <strong>102:</strong> 2481-2488. <a href="http://dx.doi.org/10.1016/j.bpj.2012.03.075">DOI: 10.1016/j.bpj.2012.03.075</a></li>
-<li>E. Zavala-López and <strong>M. Santillán</strong> (2012) An analysis of overall network architecture reveals an infinite-period bifurcation underlying oscillation arrest in the segmentation clock, <em>Math. Model. Nat. Phenom.</em> <strong>7:</strong> 95-106. <a href="http://dx.doi.org/10.1051/mmnp/20127605">DOI: 10.1051/mmnp/20127605</a></li>
-<li>G. Ballesteros-Rodea, <strong>M. Santillán</strong>, M. Cruz-Aguilar, et al.&nbsp;(2012) The alternative products of <em>Trypanosoma cruzi</em> LYT1 have different localization patterns, <em>Vet. Mex.</em> <strong>43:</strong> 29-43. <a href="http://ref.scielo.org/crxf28">ref.scielo.org/crxf28</a></li>
-<li>G. Ballesteros-Rodea, <strong>M. Santillán</strong>, S. Martínez-Calvillo and R. G. Manning-Cela (2012) Flagellar motility of <em>Trypanosoma cruzi</em> epimastigotes, <em>J. Biomed. Biotechnol.</em> <strong>2012:</strong> 520380. <a href="http://dx.doi.org/10.1155/2012/520380">DOI: 10.1155/2012/520380</a></li>
-<li><strong>M. Santillán</strong> (2011) Dynamic stability and thermodynamic characterization in an enzymatic reaction at the single molecule level, <em>Phys. A</em> <strong>390:</strong> 4038-4044. <a href="http://dx.doi.org/10.1016/j.physa.2011.05.032">DOI: 10.1016/j.physa.2011.05.032</a></li>
-<li><strong>M. Santillán</strong> and H. Qian (2011) Irreversible thermodynamics in multiscale stochastic dynamical systems, <em>Phys. Rev.&nbsp;E</em> <strong>83:</strong> 041130. <a href="http://link.aps.org/doi/10.1103/PhysRevE.83.041130">DOI: 10.1103/PhysRevE.83.041130</a></li>
-<li>E. S. Zeron and <strong>M. Santillán</strong> (2011) Numerical solution of the chemical master equation: uniqueness and stability of the stationary distribution for chemical networks, and mRNA bursting in a gene network with negative feedback, <em>Meth. Enzymol.</em> <strong>487 C:</strong> 149-171. <a href="http://dx.doi.org/10.1016/B978-0-12-381270-4.00006-8">DOI: 10.1016/B978-0-12-381270-4.00006-8</a></li>
-</ol>
-</section>
-<section id="section-8" class="level4">
-<h4 class="anchored" data-anchor-id="section-8">2008-2010</h4>
-<ol type="1">
-<li>O. Díaz-Hernández and <strong>M. Santillán</strong> (2010) Bistable behavior of the <em>lac</em> operon in <em>E. coli</em> when induced with a mixture of lactose and TMG, <em>Frontiers in Physiology</em> <strong>1:</strong> 22, <a href="http://dx.doi.org/10.3389/fphys.2010.00022">DOI: 10.3389/fphys.2010.00022</a></li>
-<li>O. Díaz-Hernández, R. Páez-Hernández, and <strong>M. Santillán</strong> (2010) Thermodynamic performance vs.&nbsp;dynamic stability in an enzymatic reaction model, <em>Physica A</em> <strong>389:</strong> 3476-3483, <a href="http://dx.doi.org/10.1016/j.physa.2010.04.006">DOI: 10.1016/j.physa.2010.04.006</a></li>
-<li>E. S. Zeron and <strong>M. Santillán</strong> (2010) Distributions for negative-feedback-regulated stochastic gene expression: dimension reduction and numerical solution of the chemical master equation, <em>J. Theor. Biol.</em> <strong>264:</strong> 377-385, <a href="http://dx.doi.org/10.1016/j.jtbi.2010.02.004">DOI: 10.1016/j.jtbi.2010.02.004</a></li>
-<li>A. Hernández-Valdez, <strong>M. Santillán</strong>, and E. S. Zeron (2010) Cycling expression and cooperative operator interaction in the <em>trp</em> operon of Escherichia coli, <em>J. Theor. Biol.</em> <strong>263:</strong> 340-352, <a href="http://dx.doi.org/10.1016/j.jtbi.2009.12.005">DOI: 10.1016/j.jtbi.2009.12.005</a></li>
-<li><strong>M. Santillán</strong> and M. C. Mackey (2008) Dynamic stability vs thermodynamic performance in a simple model for a Brownian motor, <em>Phys. Rev.&nbsp;E.</em> <strong>78:</strong> 061122, <a href="http://dx.doi.org/10.1103/PhysRevE.78.061122">DOI: 10.1103/PhysRevE.78.061122</a></li>
-<li><strong>M. Santillán</strong> (2008) Reflections on the origin, meaning, and future of Systems Biology, <em>Math. Model. Nat. Phenom.</em> <strong>3:</strong> 98-101. <a href="http://dx.doi.org/10.1051/mmnp:2008057">DOI: 10.1051/mmnp:2008057</a></li>
-<li><strong>M. Santillán</strong> (2008) On the use of Hill functions in mathematical models of gene regulatory networks, <em>Math. Model. Nat. Phenom.</em> <strong>3:</strong> 85-97, <a href="http://dx.doi.org/10.1051/mmnp:2008056">DOI: 10.1051/mmnp:2008056</a></li>
-<li><strong>M. Santillán</strong>, E. S. Zeron, and J. L. del Río-Correa (2008) A formal derivation of the Gibbs entropy for classical systems following the Schrödinger quantum mechanical approach, <em>Eur. J. Phys.</em> <strong>29:</strong> 629-638, <a href="http://dx.doi.org/10.1088/0143-0807/29/3/022">DOI: 10.1088/0143-0807/29/3/022</a></li>
-<li><strong>M. Santillán</strong> and M. C. Mackey (2008) Quantitative approaches to the study of bistability in the <em>lac</em> operon of <em>Escherichia coli</em>, <em>J. Roy. Soc. Interface</em> <strong>5 Suppl. 1:</strong> S29-S39, <a href="http://dx.doi.org/10.1098/rsif.2008.0086.focus">DOI: 10.1098/rsif.2008.0086.focus</a></li>
-<li>R. Páez-Hernández and <strong>M. Santillán</strong> (2008) Comparison of the energetic properties and the dynamical stability in a mathematical model of the stretch reflex, <em>Physica A</em> <strong>387:</strong> 3574-3582, <a href="http://dx.doi.org/10.1016/j.physa.2008.02.046">DOI: 10.1016/j.physa.2008.02.046</a></li>
-<li>L. Guzmán-Vargas and <strong>M. Santillán</strong> (2008) Comparative analysis of the complex transcription-factor gene regulatory networks of <em>E. coli</em> and <em>S. cerevisiae</em>, <em>BMC Systems Biology</em> <strong>2:</strong> 13, <a href="http://dx.doi.org/10.1186/1752-0509-2-13">DOI: 10.1186/1752-0509-2-13</a></li>
-<li><strong>M. Santillán</strong> and M. C. Mackey (2008) A Proposed Mechanism for the Interaction of the Segmentation Clock and the Determination Front in Somitogenesis, <em>PLoS ONE</em> <strong>3:</strong> e1561, <a href="http://dx.doi.org/10.1371/journal.pone.0001561">DOI: 10.1371/journal.pone.0001561</a></li>
-<li><strong>M. Santillán</strong> (2008) Bistable behaviour in a model of the lac operon in Escherichia coli with variable growth rate, <em>Biophys. J.</em> <strong>94:</strong> 2065-2081, <a href="http://dx.doi.org/10.1529/biophysj.107.118026">DOI: 10.1529/biophysj.107.118026</a></li>
-</ol>
-</section>
-<section id="section-9" class="level4">
-<h4 class="anchored" data-anchor-id="section-9">2004-2007</h4>
-<ol type="1">
-<li>J. G. Rodríguez-González, <strong>M. Santillán</strong>, A. C. Fowler, and M. C. Mackey (2007) The segmentation clock in mice: interaction between the Wnt and Notch signalling pathways, <em>J. Theor. Biol.</em> <strong>248:</strong> 37-47, <a href="http://dx.doi.org/10.1016/j.jtbi.2007.05.003">DOI: 10.1016/j.jtbi.2007.05.003</a></li>
-<li><strong>M. Santillán</strong>, M. C. Mackey, and E. S. Zeron (2007) Origin of bistability in the lac operon, <em>Biophys. J.</em> <strong>92:</strong> 3830-3842, <a href="http://dx.doi.org/10.1529/biophysj.106.101717">DOI: 10.1529/biophysj.106.101717</a></li>
-<li>R. Páez-Hernández, F. Angulo-Brown, and <strong>M. Santillán</strong> (2006) Dynamic robustness and thermodynamic optimization in a non-endoreversible Curzon-Ahlborn engine, <em>J. Non-equilib. Thermodyn.</em> <strong>31:</strong> 173-188, <a href="http://dx.doi.org/10.1515/JNETDY.2006.008">DOI: 10.1515/JNETDY.2006.008</a></li>
-<li><strong>M. Santillán</strong> and E. S. Zeron (2006) Analytical study of the multiplicity of regulatory mechanisms in the tryptophan operon, <em>Bull. Math. Biol.</em> <strong>68:</strong> 343-359, <a href="http://dx.doi.org/10.1007/s11538-005-9025-0">DOI: 10.1007/s11538-005-9025-0</a></li>
-<li>M. C. Mackey and <strong>M. Santillán</strong> (2005) Mathematics, biology, and physics: interactions and interdependence, <em>Notices of the AMS</em> <strong>52:</strong> 832-846</li>
-<li><strong>M. Santillán</strong> and M. C. Mackey (2005) Dynamic behaviour of the B12 riboswitch, <em>Phys. Biol.</em> <strong>2:</strong> 29-35, <a href="http://dx.doi.org/10.1088/1478-3967/2/1/004">DOI: 10.1088/1478-3967/2/1/004</a></li>
-<li><strong>M. Santillán</strong> and E. S. Zeron (2004) Dynamic influence of feedback enzyme inhibition and transcription attenuation on the tryptophan operon response to nutritional shifts, <em>J. Theor. Biol.</em> <strong>231:</strong> 287-298, <a href="http://dx.doi.org/10.1016/j.jtbi.2004.06.023">DOI: 10.1016/j.jtbi.2004.06.023</a></li>
-<li>N. Yildrim, <strong>M. Santillán</strong>, Daisuke Horike, and M. C. Mackey (2004) Dynamics and bistability in a reduced model of the lac operon, <em>Chaos</em> <strong>14:</strong> 279-292, <a href="http://dx.doi.org/10.1063/1.1689451">DOI: 10.1063/1.1689451</a></li>
-<li>M. C. Mackey, <strong>M. Santillán</strong>, and N. Yildrim (2004) Modeling operon dynamics: the tryptophan and lactose operons as paradigms, <em>CR Biologies</em> <strong>327:</strong> 211-224, <a href="http://dx.doi.org/10.1016/j.crvi.2003.11.009">DOI: 10.1016/j.crvi.2003.11.009</a></li>
-<li><strong>M. Santillán</strong> and M. C. Mackey (2004) Influence of catabolite repression and inducer exclusion on the bistable behavior of the lac operon, <em>Biophys J.</em> <strong>86:</strong> 1282-1292, <a href="http://dx.doi.org/10.1016/S0006-3495(04)74202-2">DOI: 10.1016/S0006-3495(04)74202-2</a></li>
-<li><strong>M. Santillán</strong> and M. C. Mackey (2004) Why the lysogenic state of phage lambda is so stable: A mathematical modeling approach, <em>Biophys J.</em> <strong>86:</strong> 75-84, <a href="http://dx.doi.org/10.1016/S0006-3495(04)74085-0">DOI: 10.1016/S0006-3495(04)74085-0</a></li>
-</ol>
-</section>
-<section id="section-10" class="level4">
-<h4 class="anchored" data-anchor-id="section-10">2000-2003</h4>
-<ol type="1">
-<li><strong>M. Santillán</strong> (2003) Allometric scaling law in a simple oxygen exchanging system: possible implications on the biological allometric scaling laws, <em>J. Theor. Biol.</em> <strong>223:</strong> 249-257, <a href="http://dx.doi.org/10.1016/S0022-5193(03)00097-3">DOI: 10.1016/S0022-5193(03)00097-3</a></li>
-<li><strong>M. Santillán</strong>, R. Hernández-Pérez, and R. Delgado-Lezama (2003) A numeric study of the noise-induced tremor in a mathematical model of the stretch reflex, <em>J. Theor. Biol.</em> <strong>222:</strong> 99-115, <a href="http://dx.doi.org/10.1016/S0022-5193(03)00016-X">DOI: 10.1016/S0022-5193(03)00016-X</a></li>
-<li>F. Angulo-Brown, L. A. Arias-Hernández, and <strong>M. Santillán</strong> (2002) On some connections between first order irreversible thermodynamics and finite-time thermodynamics, <em>Rev.&nbsp;Mex. Fis.</em> <strong>48 Suppl. 1:</strong> 182-192</li>
-<li><strong>M. Santillán</strong>, G. Maya, and F. Angulo-Brown (2001) Local stability analysis of an endoreversible Curxon-Ahlborn-Novikov engine working in a maximum-power-like regime, <em>J. Phys. D: Appl. Phys.</em> <strong>34:</strong> 2068-2072, <a href="http://dx.doi.org/10.1088/0022-3727/34/13/318">DOI: 10.1088/0022-3727/34/13/318</a></li>
-<li><strong>M. Santillán</strong>, and M. C. Mackey (2001) Dynamic behaviour in mathematical models of the tryptophan operon, <em>Chaos</em> <strong>11:</strong> (1) 261-268, <a href="http://dx.doi.org/10.1063/1.1336806">DOI: 10.1063/1.1336806</a></li>
-<li><strong>M. Santillán</strong> and M. C. Mackey (2001) Dynamic regulation of the tryptophan operon: A modeling study and comparison with experimental data, <em>Proc. Natl. Acad. Sci. USA</em> <strong>98:</strong> (4) 1364-1369, <a href="http://dx.doi.org/10.1073/pnas.98.4.1364">DOI: 10.1073/pnas.98.4.1364</a></li>
-<li><strong>M. Santillán</strong>, F. Angulo-Brown, and O. Chavoya-Aceves (2001) Formalization of common power and efficiency definitions for energy-converting intracellular biochemical processes, <em>Rev.&nbsp;Mex. Fis.</em> <strong>47:</strong> 158-161</li>
-<li><strong>M. Santillán</strong>, J. M. Mahaffy, J. Bélair, and M. C. Mackey (2000) Regulation of Platelet Production: The Normal Response to Perturbation and Cyclical Platelet Disease. <em>J. Theor. Biol.</em> <strong>206:</strong> 585-603, <a href="http://dx.doi.org/10.1006/jtbi.2000.2149">DOI: 10.1006/jtbi.2000.2149</a></li>
-</ol>
-</section>
-<section id="section-11" class="level4">
-<h4 class="anchored" data-anchor-id="section-11">1992-1999</h4>
-<ol type="1">
-<li><strong>M. Santillán</strong> (1999) A Thermodynamic Optimization Analysis of a Possible Relation between the Parameters that Determine the Energetics of Muscle Contraction in Steady State, <em>J. Theor Biol.</em> <strong>199:</strong> 105-112, <a href="http://dx.doi.org/10.1006/jtbi.1999.0946">DOI: 10.1006/jtbi.1999.0946</a></li>
-<li><strong>M. Santillán</strong> (1998) The optimum weight of a baseball bat, <em>Rev.&nbsp;Mex. Fis.</em> <strong>44:</strong> 529-532</li>
-<li>G. Ares de Parga and <strong>M. Santillán</strong> (1998) A variational approach to some properties of endorreversible heat engines, <em>Rev.&nbsp;Mex. Fis.</em> <strong>44:</strong> 373-376</li>
-<li><strong>M. Santillán</strong>, G. Ares de Parga, and F. Angulo-Brown (1998) Black body radiation and the maximum entropy production regime, <em>Eur. J. Phys.</em> <strong>19:</strong> 361-369, <a href="http://dx.doi.org/10.1088/0143-0807/19/4/008">DOI: 10.1088/0143-0807/19/4/008</a></li>
-<li><strong>M. Santillán</strong> and F. Angulo-Brown (1997) A thermodynamic approach to the compromise between power and efficiency in muscle contraction, <em>J. Theor. Biol.</em> <strong>189:</strong> 391-398, <a href="http://dx.doi.org/10.1006/jtbi.1997.0526">DOI: 10.1006/jtbi.1997.0526</a></li>
-<li><strong>M. Santillán</strong>, L. A. Arias-Hernández and F. Angulo-Brown (1997) Some optimization criteria for biological systems in linear irreversible thermodynamics, <em>Il Nuovo Cimento</em> <strong>19D:</strong> 99-109</li>
-<li>G. Ortega-Pierres, A. Alarcón, et al.&nbsp;(1996) Impact of new methodologies in the study of parasites, <em>Gac. Med. Mex.</em> <strong>132:</strong> 475-517</li>
-<li>F. Angulo-Brown, <strong>M. Santillán</strong>, and E. Calleja Quevedo (1995) Thermodynamic optimality in some biochemical reactions, <em>Il Nuovo Cimento</em> <strong>17D:</strong> 85-89, <a href="https://doi.org/10.1007/BF02451604">DOI: 10.1007/BF02451604</a></li>
-<li>E. Frixione, L. Ruiz, <strong>M. Santillán</strong>, L. V. de Vargas, J. M. Tejero, and A. H. Undeen (1992) Dynamics of polar filamet discharge and sporoplasm expulsion by microsporidian spores, <em>Cell Motil. Cytoskel.</em> <strong>22:</strong> 38-50, <a href="http://dx.doi.org/10.1002/cm.970220105">DOI: 10.1002/cm.970220105</a></li>
-</ol>
-</section>
-</section>
-<section id="proceedings" class="level3">
-<h3 class="anchored" data-anchor-id="proceedings">Proceedings</h3>
-<ol type="1">
-<li><strong>M. Santillán</strong> (2007) Complex dynamic behaviour in simple gene regulatory networks, <em>AIP Conference Proceedings</em> <strong>885:</strong> 161-184, <a href="http://dx.doi.org/10.1063/1.2563191">DOI: 10.1063/1.2563191</a></li>
-</ol>
+<section id="all-papers" class="level2">
+<h2 class="anchored" data-anchor-id="all-papers">All papers</h2>
+<div id="listing-all-papers" class="quarto-listing quarto-listing-container-custom">
+<div class="listing-actions-group">
+    <div class="input-group input-group-sm quarto-listing-filter">
+      <span class="input-group-text"><i class="bi bi-search"></i></span>
+      <input type="text" class="search form-control" placeholder="Filter">
+    </div>
+</div>
+<div class="pub-list list">
+
+<div class="pub" data-index="0" data-categories="UGh5c2lvbG9neSUyMCUyNiUyMG1lZGljaW5l" data-listing-date-sort="1767247200000">
+  <div>
+    <span class="pub-year listing-date">2026</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.3389/fnana.2026.1780361">Postnatal expression of the transcription factor Ebf2 in motivation, reward, and pain-related circuits of the mouse brain</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Martínez-Estrada, M. B. D. Cepeda-Varela, A. D. Salinas-Villarreal, M. C. Obregón-Fuentes, D. A. Real-Marín, M. A. Balderas-Díaz, V. Zomosa-Signoret, J. Santana-Solano, M. Santillán, R. Vidaltamayo</div>
+  <div class="pub-venue listing-venue">Frontiers in Neuroanatomy 20: 1780361</div>
+  <div class="pub-tags"><span class="tag">Physiology &amp; medicine</span></div>
+</div>
+
+<div class="pub" data-index="1" data-categories="T3NjaWxsYXRvcnMlMjAlMjYlMjBzeW5jaHJvbml6YXRpb24=" data-listing-date-sort="1735711200000">
+  <div>
+    <span class="pub-year listing-date">2025</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1016/j.chaos.2025.116377">Pulse-Coupled Oscillator Synchronization: Bridging Theory and Experiments with Electronic Firefly Networks</a>
+    
+  </div>
+  <div class="pub-authors listing-author">Moisés Santillán</div>
+  <div class="pub-venue listing-venue">Chaos, Solitons &amp; Fractals 196: 116377</div>
+  <div class="pub-tags"><span class="tag">Oscillators &amp; synchronization</span></div>
+</div>
+
+<div class="pub" data-index="2" data-categories="Q2VsbCUyMG1vdGlsaXR5JTIwJTI2JTIwcGFyYXNpdGVz" data-listing-date-sort="1704088800000">
+  <div>
+    <span class="pub-year listing-date">2024</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1371/journal.pntd.0012288">In vitro characterization of Trypanosoma cruzi infection dynamics in skeletal and cardiac myotubes models suggests a potential cell-to-cell transmission in mediating cardiac pathology</a>
+    
+  </div>
+  <div class="pub-authors listing-author">José María Eloy Contreras-Ortiz, Daniel Hernández-Mendoza, Claudia Márquez-Dueñas, Rebeca Manning-Cela and Moisés Santillán</div>
+  <div class="pub-venue listing-venue">PLOS Neglected Tropical Diseases 18(6) e0012288</div>
+  <div class="pub-tags"><span class="tag">Cell motility &amp; parasites</span></div>
+</div>
+
+<div class="pub" data-index="3" data-categories="UGh5c2lvbG9neSUyMCUyNiUyMG1lZGljaW5l" data-listing-date-sort="1672552800000">
+  <div>
+    <span class="pub-year listing-date">2023</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1371/journal.pone.0292687">Exploring the Mechanisms Underlying Stroke Volume Variability Reduction in a Murine Model of Heart Failure with Reduced Ejection Fraction</a>
+    
+  </div>
+  <div class="pub-authors listing-author">Gemma G. Fernández-Mendoza, Abraham Méndez-Fernández, Hugo J. Alves-Figueiredo, Gerardo García-Rivas and Moisés Santillán</div>
+  <div class="pub-venue listing-venue">PLOS ONE 18(10): e0292687</div>
+  <div class="pub-tags"><span class="tag">Physiology &amp; medicine</span></div>
+</div>
+
+<div class="pub" data-index="4" data-categories="UGh5c2lvbG9neSUyMCUyNiUyMG1lZGljaW5l" data-listing-date-sort="1672552800000">
+  <div>
+    <span class="pub-year listing-date">2023</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.3389/fams.2023.1082928">Effects of fission and mitophagy on mitochondrial functionality under accelerated damage conditions: A mathematical modeling approach</a>
+    
+  </div>
+  <div class="pub-authors listing-author">Ángel J. Zamora-Ramírez and Moisés Santillán</div>
+  <div class="pub-venue listing-venue">Frontiers in Applied Mathematics and Statistics 9: 1082928</div>
+  <div class="pub-tags"><span class="tag">Physiology &amp; medicine</span></div>
+</div>
+
+<div class="pub" data-index="5" data-categories="VGhlcm1vZHluYW1pY3MlMjAlMjYlMjBlbmVyZ2V0aWNz" data-listing-date-sort="1672552800000">
+  <div>
+    <span class="pub-year listing-date">2023</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1016/j.bpc.2022.106932">Thermodynamic performance of coupled enzymatic reactions: a chemical kinetics model for analyzing cotransporters, ion pumps, and ATP synthases</a>
+    
+  </div>
+  <div class="pub-authors listing-author">Julián González-Ayala, Antonio Calvo-Hernández and Moisés Santillán</div>
+  <div class="pub-venue listing-venue">Biophysical Chemistry 293: 106932</div>
+  <div class="pub-tags"><span class="tag">Thermodynamics &amp; energetics</span></div>
+</div>
+
+<div class="pub" data-index="6" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1641016800000">
+  <div>
+    <span class="pub-year listing-date">2022</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.3390/fermentation8100560">A molecular dynamic model of tryptophan overproduction in Escherichia coli</a>
+    
+  </div>
+  <div class="pub-authors listing-author">Diego A. Castro-López, Luis E. González-de-la-Vara, Moisés Santillán and Agustino Martínez-Antonio</div>
+  <div class="pub-venue listing-venue">Fermentation 8(10): 560</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="7" data-categories="UGh5c2lvbG9neSUyMCUyNiUyMG1lZGljaW5l" data-listing-date-sort="1641016800000">
+  <div>
+    <span class="pub-year listing-date">2022</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1088/1478-3975/ac6722">On the effects of diabetes mellitus on the mechanical properties of DRG sensory neurons and their possible relation with diabetic neuropathy</a>
+    
+  </div>
+  <div class="pub-authors listing-author">Humberto Reyes-Pardo, Daniel P. Sánchez-Herrera, and Moisés Santillán</div>
+  <div class="pub-venue listing-venue">Physical Biology 19(4): 046002</div>
+  <div class="pub-tags"><span class="tag">Physiology &amp; medicine</span></div>
+</div>
+
+<div class="pub" data-index="8" data-categories="UGVyc3BlY3RpdmVzJTIwJTI2JTIwaGlzdG9yeQ==" data-listing-date-sort="1641016800000">
+  <div>
+    <span class="pub-year listing-date">2022</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.3934/math.2022313">Biochemical Problems, Mathematical Solutions</a>
+    
+  </div>
+  <div class="pub-authors listing-author">Marc R. Roussel, Moisés Santillán</div>
+  <div class="pub-venue listing-venue">AIMS Mathematics 7(4): 5662-5669</div>
+  <div class="pub-tags"><span class="tag">Perspectives &amp; history</span></div>
+</div>
+
+<div class="pub" data-index="9" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZSUyQ09zY2lsbGF0b3JzJTIwJTI2JTIwc3luY2hyb25pemF0aW9u" data-listing-date-sort="1609480800000">
+  <div>
+    <span class="pub-year listing-date">2021</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1063/5.0045460">Hybrid reaction-diffusion and clock-and-wavefront model for the arrest of oscillations in the somitogenesis segmentation clock</a>
+    
+  </div>
+  <div class="pub-authors listing-author">J. Pantoja-Hernández, Víctor F. Breña-Medina, M. Santillán</div>
+  <div class="pub-venue listing-venue">Chaos 31(6): 063107</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span><span class="tag">Oscillators &amp; synchronization</span></div>
+</div>
+
+<div class="pub" data-index="10" data-categories="T3NjaWxsYXRvcnMlMjAlMjYlMjBzeW5jaHJvbml6YXRpb24=" data-listing-date-sort="1609480800000">
+  <div>
+    <span class="pub-year listing-date">2021</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.3934/math.2021344">Segmentation-clock synchronization in circular-lattice networks of embryonic presomitic-mesoderm cells</a>
+    
+  </div>
+  <div class="pub-authors listing-author">J. Pantoja-Hernández and M. Santillán</div>
+  <div class="pub-venue listing-venue">AIMS Mathematics 6(6): 5817-5836</div>
+  <div class="pub-tags"><span class="tag">Oscillators &amp; synchronization</span></div>
+</div>
+
+<div class="pub" data-index="11" data-categories="Q2VsbCUyMG1vdGlsaXR5JTIwJTI2JTIwcGFyYXNpdGVz" data-listing-date-sort="1577858400000">
+  <div>
+    <span class="pub-year listing-date">2020</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1038/s41598-020-72604-4">Motility patterns of Trypanosoma cruzi trypomastigotes correlate with the efficiency of parasite invasion in vitro</a>
+    
+  </div>
+  <div class="pub-authors listing-author">J. A. Arias-Del-Angel, J. M. Santana-Solano, M. Santillán, R. G. Manning-Cela</div>
+  <div class="pub-venue listing-venue">Scientific Reports 10: 15894</div>
+  <div class="pub-tags"><span class="tag">Cell motility &amp; parasites</span></div>
+</div>
+
+<div class="pub" data-index="12" data-categories="Q2VsbCUyMG1vdGlsaXR5JTIwJTI2JTIwcGFyYXNpdGVz" data-listing-date-sort="1577858400000">
+  <div>
+    <span class="pub-year listing-date">2020</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.3389/fmicb.2020.559660">Dynamics of mammalian cell infection by T. cruzi trypomastigotes</a>
+    
+  </div>
+  <div class="pub-authors listing-author">J. A. Arias-Del-Angel, R. G. Manning-Cela, M. Santillán</div>
+  <div class="pub-venue listing-venue">Frontiers in Microbiology 11: 559660</div>
+  <div class="pub-tags"><span class="tag">Cell motility &amp; parasites</span></div>
+</div>
+
+<div class="pub" data-index="13" data-categories="T3NjaWxsYXRvcnMlMjAlMjYlMjBzeW5jaHJvbml6YXRpb24lMkNQaHlzaW9sb2d5JTIwJTI2JTIwbWVkaWNpbmU=" data-listing-date-sort="1577858400000">
+  <div>
+    <span class="pub-year listing-date">2020</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1016/j.jtbi.2020.110360">Crosstalk between the circadian clock and the mTORC1 pathway</a>
+    
+  </div>
+  <div class="pub-authors listing-author">J. G. Guerrero and M. Santillán</div>
+  <div class="pub-venue listing-venue">Journal of Theoretical Biology 501: 110360</div>
+  <div class="pub-tags"><span class="tag">Oscillators &amp; synchronization</span><span class="tag">Physiology &amp; medicine</span></div>
+</div>
+
+<div class="pub" data-index="14" data-categories="TWljcm9iaWFsJTIwZWNvbG9neQ==" data-listing-date-sort="1546322400000">
+  <div>
+    <span class="pub-year listing-date">2019</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.3389/fmicb.2019.02555">Three-way interactions in an artificial community of bacterial strains directly isolated from the environment and their effect on the system population dynamics</a>
+    
+  </div>
+  <div class="pub-authors listing-author">O. A. Gallardo Navarro and M. Santillán</div>
+  <div class="pub-venue listing-venue">Frontiers in Microbiology 10: 2555</div>
+  <div class="pub-tags"><span class="tag">Microbial ecology</span></div>
+</div>
+
+<div class="pub" data-index="15" data-categories="UGh5c2lvbG9neSUyMCUyNiUyMG1lZGljaW5l" data-listing-date-sort="1546322400000">
+  <div>
+    <span class="pub-year listing-date">2019</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1016/j.jtbi.2019.08.017">Polymerization of sarcoplasmic-reticulum calcium-binding proteins might explain observed reticulum kinetics-on-demand behavior</a>
+    
+  </div>
+  <div class="pub-authors listing-author">L. Sánchez-Gómez, A. Guerrero-Hernández, and M. Santillán</div>
+  <div class="pub-venue listing-venue">Journal of Theoretical Biology 482: 109986</div>
+  <div class="pub-tags"><span class="tag">Physiology &amp; medicine</span></div>
+</div>
+
+<div class="pub" data-index="16" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1546322400000">
+  <div>
+    <span class="pub-year listing-date">2019</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1142/S0218339019500165">Characterization of intrinsic and extrinsic noise effects in positively regulated genes</a>
+    
+  </div>
+  <div class="pub-authors listing-author">A. Vázquez-Jiménez, M. Santillán, and J. Rodríguez-González</div>
+  <div class="pub-venue listing-venue">Journal of Biological Systems 27(3): 383-398</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="17" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZSUyQ0NlbGwlMjBtb3RpbGl0eSUyMCUyNiUyMHBhcmFzaXRlcyUyQ1BlcnNwZWN0aXZlcyUyMCUyNiUyMGhpc3Rvcnk=" data-listing-date-sort="1546322400000">
+  <div>
+    <span class="pub-year listing-date">2019</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.3389/fphy.2019.00083">Editorial: Emergent Effects of Noise in Biology: From Gene Expression to Cell Motility</a>
+    
+  </div>
+  <div class="pub-authors listing-author">L. Diambra and M. Santillán</div>
+  <div class="pub-venue listing-venue">Frontiers in Physics 7: 83</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span><span class="tag">Cell motility &amp; parasites</span><span class="tag">Perspectives &amp; history</span></div>
+</div>
+
+<div class="pub" data-index="18" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1546322400000">
+  <div>
+    <span class="pub-year listing-date">2019</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1038/s41598-019-41856-0">Bistable behavior and medium-dependent post-translational regulation of the tryptophanase operon regulatory pathway in Escherichia coli</a>
+    
+  </div>
+  <div class="pub-authors listing-author">D. I. Orozco-Gómez, J. E. Sosa-Hernández, O. A. Gallardo-Navarro, J. Santana-Solano, and M. Santillán</div>
+  <div class="pub-venue listing-venue">Scientific Reports 9(1): 5451</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="19" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZSUyQ09zY2lsbGF0b3JzJTIwJTI2JTIwc3luY2hyb25pemF0aW9u" data-listing-date-sort="1546322400000">
+  <div>
+    <span class="pub-year listing-date">2019</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1115/1.4042322">Amplitude death induced by intrinsic noise in a system of three coupled stochastic Brusselators</a>
+    
+  </div>
+  <div class="pub-authors listing-author">O. Díaz-Hernández, E. Ramírez-Álvarez, A. Flores-Rosas, C. Enríquez-Flores, M. Santillán, P. Padilla-Longoria, and G. Escalera-Santos</div>
+  <div class="pub-venue listing-venue">Journal of Computational and Nonlinear Dynamics 14(4): 041004</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span><span class="tag">Oscillators &amp; synchronization</span></div>
+</div>
+
+<div class="pub" data-index="20" data-categories="VGhlcm1vZHluYW1pY3MlMjAlMjYlMjBlbmVyZ2V0aWNz" data-listing-date-sort="1514786400000">
+  <div>
+    <span class="pub-year listing-date">2018</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.3390/e20110865">Optimization and Stability of Heat Engines: The Role of Entropy Evolution</a>
+    
+  </div>
+  <div class="pub-authors listing-author">J. González-Ayala, M. Santillán, I. Reyes-Ramírez, M. Jesús-Santos, A. Calvo-Hernández, and J. M. Mateos-Roco</div>
+  <div class="pub-venue listing-venue">Entropy 20(11): 865</div>
+  <div class="pub-tags"><span class="tag">Thermodynamics &amp; energetics</span></div>
+</div>
+
+<div class="pub" data-index="21" data-categories="VGhlcm1vZHluYW1pY3MlMjAlMjYlMjBlbmVyZ2V0aWNz" data-listing-date-sort="1514786400000">
+  <div>
+    <span class="pub-year listing-date">2018</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1103/PhysRevE.98.032142">Link between optimization and local stability of a low dissipation heat engine: dynamic and energetic behaviors</a>
+    
+  </div>
+  <div class="pub-authors listing-author">J. González-Ayala, M. Santillán, I. Reyes-Ramírez, and A. Calvo-Hernández</div>
+  <div class="pub-venue listing-venue">Physical Review E 98: 032142</div>
+  <div class="pub-tags"><span class="tag">Thermodynamics &amp; energetics</span></div>
+</div>
+
+<div class="pub" data-index="22" data-categories="T3NjaWxsYXRvcnMlMjAlMjYlMjBzeW5jaHJvbml6YXRpb24=" data-listing-date-sort="1514786400000">
+  <div>
+    <span class="pub-year listing-date">2018</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.31349/RevMexFis.64.107">Synchronization dynamics of two mutually coupled 555-IC based electronic oscillators</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán</div>
+  <div class="pub-venue listing-venue">Revista Mexicana de Física 64: 107-115</div>
+  <div class="pub-tags"><span class="tag">Oscillators &amp; synchronization</span></div>
+</div>
+
+<div class="pub" data-index="23" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1483250400000">
+  <div>
+    <span class="pub-year listing-date">2017</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1016/j.ifacol.2017.08.2236">How the extrinsic noise in gene expression can be controlled?</a>
+    
+  </div>
+  <div class="pub-authors listing-author">A. Vázquez-Jiménez, M. Santillán, and J. Rodríguez-González</div>
+  <div class="pub-venue listing-venue">IFAC-PapersOnline 50: 15092-15096</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="24" data-categories="VGhlcm1vZHluYW1pY3MlMjAlMjYlMjBlbmVyZ2V0aWNz" data-listing-date-sort="1483250400000">
+  <div>
+    <span class="pub-year listing-date">2017</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1103/PhysRevE.96.042128">Local stability analysis of a low dissipation heat engine working at maximum power output</a>
+    
+  </div>
+  <div class="pub-authors listing-author">I. Reyes-Ramírez, J. González-Ayala, A. Calvo-Hernández, and M. Santillán</div>
+  <div class="pub-venue listing-venue">Physical Review E 96: 042128</div>
+  <div class="pub-tags"><span class="tag">Thermodynamics &amp; energetics</span></div>
+</div>
+
+<div class="pub" data-index="25" data-categories="Q2VsbCUyMG1vdGlsaXR5JTIwJTI2JTIwcGFyYXNpdGVz" data-listing-date-sort="1483250400000">
+  <div>
+    <span class="pub-year listing-date">2017</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1103/PhysRevE.95.032404">Motility of Escherichia coli in a quasi-two-dimensional porous medium</a>
+    
+  </div>
+  <div class="pub-authors listing-author">J. E. Sosa-Hernández, M. Santillán, and J. Santana-Solano</div>
+  <div class="pub-venue listing-venue">Physical Review E 95: 032404</div>
+  <div class="pub-tags"><span class="tag">Cell motility &amp; parasites</span></div>
+</div>
+
+<div class="pub" data-index="26" data-categories="T3NjaWxsYXRvcnMlMjAlMjYlMjBzeW5jaHJvbml6YXRpb24=" data-listing-date-sort="1451628000000">
+  <div>
+    <span class="pub-year listing-date">2016</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1142/S021812741630007X">Periodic forcing of a 555-IC based electronic oscillator in the strong coupling limit</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán</div>
+  <div class="pub-venue listing-venue">International Journal of Bifurcation and Chaos 26: 1630007</div>
+  <div class="pub-tags"><span class="tag">Oscillators &amp; synchronization</span></div>
+</div>
+
+<div class="pub" data-index="27" data-categories="Q2VsbCUyMG1vdGlsaXR5JTIwJTI2JTIwcGFyYXNpdGVz" data-listing-date-sort="1420092000000">
+  <div>
+    <span class="pub-year listing-date">2015</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1371/journal.pone.0142478">Experimental and mathematical-modeling characterization of Trypanosoma cruzi epimastigote motility</a>
+    
+  </div>
+  <div class="pub-authors listing-author">E. Sosa-Hernández, G. Ballestero-Rodea, J. A. Arias-del-Angel, D. Dévora-Canales, R. Manning-Cela, J. Santana-Solano, and M. Santillán</div>
+  <div class="pub-venue listing-venue">PLoS ONE 10: e0142478</div>
+  <div class="pub-tags"><span class="tag">Cell motility &amp; parasites</span></div>
+</div>
+
+<div class="pub" data-index="28" data-categories="UGh5c2lvbG9neSUyMCUyNiUyMG1lZGljaW5l" data-listing-date-sort="1420092000000">
+  <div>
+    <span class="pub-year listing-date">2015</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1371/journal.pone.0138195">Kinetics on demand is a simple mathematical solution that fits recorded caffeine-induced luminal SR Ca2+ changes in smooth muscle cells</a>
+    
+  </div>
+  <div class="pub-authors listing-author">N. C. Pérez-Rosas, N. L. Gómez-Viquez, A. Dagnino-Acosta, M. Santillán, and A. Guerrero-Hernández</div>
+  <div class="pub-venue listing-venue">PLoS ONE 10: e0138195</div>
+  <div class="pub-tags"><span class="tag">Physiology &amp; medicine</span></div>
+</div>
+
+<div class="pub" data-index="29" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZSUyQ01pY3JvYmlhbCUyMGVjb2xvZ3k=" data-listing-date-sort="1420092000000">
+  <div>
+    <span class="pub-year listing-date">2015</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.3389/fmicb.2015.00489">Antagonistic interactions are sufficient to explain self-assemblage of bacterial communities in a homogeneous environment: a computational modeling approach</a>
+    
+  </div>
+  <div class="pub-authors listing-author">R. Zapién-Campos, G. Olmedo-Alvarez and M. Santillán</div>
+  <div class="pub-venue listing-venue">Frontiers in Microbiology 6: 489</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span><span class="tag">Microbial ecology</span></div>
+</div>
+
+<div class="pub" data-index="30" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1420092000000">
+  <div>
+    <span class="pub-year listing-date">2015</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.3233/ISB-140463">The utility of simple mathematical models in understanding gene regulatory dynamics</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. C. Mackey, M. Santillán, M. Tyran-Kamińska, and E. S. Zeron</div>
+  <div class="pub-venue listing-venue">In Silico Biol. 12: 22-53</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="31" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZSUyQ01pY3JvYmlhbCUyMGVjb2xvZ3k=" data-listing-date-sort="1388556000000">
+  <div>
+    <span class="pub-year listing-date">2014</span>
+    
+      <span class="pub-title listing-title">Regulatory switches for hierarchical use of carbon sources in E. coli</span>
+    
+  </div>
+  <div class="pub-authors listing-author">R. S. Pérez-Alfaro, M. Santillán, E. Galán-Vázquez, and A. Martínez-Antonio</div>
+  <div class="pub-venue listing-venue">Network Biology 4: 95-108</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span><span class="tag">Microbial ecology</span></div>
+</div>
+
+<div class="pub" data-index="32" data-categories="VGhlcm1vZHluYW1pY3MlMjAlMjYlMjBlbmVyZ2V0aWNz" data-listing-date-sort="1388556000000">
+  <div>
+    <span class="pub-year listing-date">2014</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1016/j.physa.2014.04.040">On the dynamical vs. thermodynamical performance of a beta-type Stirling engine</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Reséndiz-Antonio and M. Santillán</div>
+  <div class="pub-venue listing-venue">Phys. A 409: 162-174</div>
+  <div class="pub-tags"><span class="tag">Thermodynamics &amp; energetics</span></div>
+</div>
+
+<div class="pub" data-index="33" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1388556000000">
+  <div>
+    <span class="pub-year listing-date">2014</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1007/s11538-013-9920-8">Optimal performance of the tryptophan operon of E. coli: a stochastic, dynamical, mathematical-modeling approach</a>
+    
+  </div>
+  <div class="pub-authors listing-author">E. Salazar-Cavazos and M. Santillán</div>
+  <div class="pub-venue listing-venue">Bull. Math. Biol. 76: 314-334</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="34" data-categories="UGVyc3BlY3RpdmVzJTIwJTI2JTIwaGlzdG9yeQ==" data-listing-date-sort="1357020000000">
+  <div>
+    <span class="pub-year listing-date">2013</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1090/noti998">Andrew Fielding Huxley (1917-2012)</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. C. Mackey and M. Santillán</div>
+  <div class="pub-venue listing-venue">Notices of the AMS 576: 576-584</div>
+  <div class="pub-tags"><span class="tag">Perspectives &amp; history</span></div>
+</div>
+
+<div class="pub" data-index="35" data-categories="VGhlcm1vZHluYW1pY3MlMjAlMjYlMjBlbmVyZ2V0aWNz" data-listing-date-sort="1357020000000">
+  <div>
+    <span class="pub-year listing-date">2013</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1016/j.physa.2012.08.019">Stochastic thermodynamics across scales: emergent inter-attractoral discrete Markov jump process and its underlying continuous diffusion</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán and H. Qian</div>
+  <div class="pub-venue listing-venue">Physica A 392: 123-135</div>
+  <div class="pub-tags"><span class="tag">Thermodynamics &amp; energetics</span></div>
+</div>
+
+<div class="pub" data-index="36" data-categories="TWljcm9iaWFsJTIwZWNvbG9neQ==" data-listing-date-sort="1357020000000">
+  <div>
+    <span class="pub-year listing-date">2013</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1038/ismej.2012.119">Antagonism influences assembly of a Bacillus guild in a local community and is depicted as a food-chain network</a>
+    
+  </div>
+  <div class="pub-authors listing-author">R.-A. Pérez-Gutiérrez, V. López-Ramírez, A. Islas, L. D. Alcaraz, I. Hernandez-González, B. C. Luna Olivera, M. Santillán, L. Eguiarte, V. Souza, M. Travisano, and G. Olmedo-Alvarez</div>
+  <div class="pub-venue listing-venue">ISME J. 7: 487-497</div>
+  <div class="pub-tags"><span class="tag">Microbial ecology</span></div>
+</div>
+
+<div class="pub" data-index="37" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1325397600000">
+  <div>
+    <span class="pub-year listing-date">2012</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1039/c2mb25236h">Hierarchical dynamics of a transcription factor network in E. coli</a>
+    
+  </div>
+  <div class="pub-authors listing-author">A. Martínez-Antonio, D. A. Velázquez-Ramírez, J. Sánchez-Mondragón, and M. Santillán</div>
+  <div class="pub-venue listing-venue">Molec. Biosys. 8: 2932-2936</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="38" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1325397600000">
+  <div>
+    <span class="pub-year listing-date">2012</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1016/j.jtbi.2012.06.014">Influence of the feedback loops in the trp operon of B. subtilis on the system dynamic response and noise amplitude</a>
+    
+  </div>
+  <div class="pub-authors listing-author">C. Zamora-Chimal, M. Santillán, and J. Rodríguez-González</div>
+  <div class="pub-venue listing-venue">J. Theor. Biol. 317: 119-131</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="39" data-categories="T3NjaWxsYXRvcnMlMjAlMjYlMjBzeW5jaHJvbml6YXRpb24lMkNDZWxsJTIwbW90aWxpdHklMjAlMjYlMjBwYXJhc2l0ZXM=" data-listing-date-sort="1325397600000">
+  <div>
+    <span class="pub-year listing-date">2012</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1016/j.bpj.2012.03.075">What is the core oscillator in the speract-activated pathway of the Strongylocentrotus purpuratus sperm flagellum?</a>
+    
+  </div>
+  <div class="pub-authors listing-author">L. U. Aguilera, B. E. Galindo, D. Sánchez, and M. Santillán</div>
+  <div class="pub-venue listing-venue">Biophys J. 102: 2481-2488</div>
+  <div class="pub-tags"><span class="tag">Oscillators &amp; synchronization</span><span class="tag">Cell motility &amp; parasites</span></div>
+</div>
+
+<div class="pub" data-index="40" data-categories="T3NjaWxsYXRvcnMlMjAlMjYlMjBzeW5jaHJvbml6YXRpb24=" data-listing-date-sort="1325397600000">
+  <div>
+    <span class="pub-year listing-date">2012</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1051/mmnp/20127605">An analysis of overall network architecture reveals an infinite-period bifurcation underlying oscillation arrest in the segmentation clock</a>
+    
+  </div>
+  <div class="pub-authors listing-author">E. Zavala-López and M. Santillán</div>
+  <div class="pub-venue listing-venue">Math. Model. Nat. Phenom. 7: 95-106</div>
+  <div class="pub-tags"><span class="tag">Oscillators &amp; synchronization</span></div>
+</div>
+
+<div class="pub" data-index="41" data-categories="Q2VsbCUyMG1vdGlsaXR5JTIwJTI2JTIwcGFyYXNpdGVz" data-listing-date-sort="1325397600000">
+  <div>
+    <span class="pub-year listing-date">2012</span>
+    
+      <a class="pub-title listing-title" href="http://ref.scielo.org/crxf28">The alternative products of Trypanosoma cruzi LYT1 have different localization patterns</a>
+    
+  </div>
+  <div class="pub-authors listing-author">G. Ballesteros-Rodea, M. Santillán, M. Cruz-Aguilar, et al.</div>
+  <div class="pub-venue listing-venue">Vet. Mex. 43: 29-43</div>
+  <div class="pub-tags"><span class="tag">Cell motility &amp; parasites</span></div>
+</div>
+
+<div class="pub" data-index="42" data-categories="Q2VsbCUyMG1vdGlsaXR5JTIwJTI2JTIwcGFyYXNpdGVz" data-listing-date-sort="1325397600000">
+  <div>
+    <span class="pub-year listing-date">2012</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1155/2012/520380">Flagellar motility of Trypanosoma cruzi epimastigotes</a>
+    
+  </div>
+  <div class="pub-authors listing-author">G. Ballesteros-Rodea, M. Santillán, S. Martínez-Calvillo and R. G. Manning-Cela</div>
+  <div class="pub-venue listing-venue">J. Biomed. Biotechnol. 2012: 520380</div>
+  <div class="pub-tags"><span class="tag">Cell motility &amp; parasites</span></div>
+</div>
+
+<div class="pub" data-index="43" data-categories="VGhlcm1vZHluYW1pY3MlMjAlMjYlMjBlbmVyZ2V0aWNz" data-listing-date-sort="1293861600000">
+  <div>
+    <span class="pub-year listing-date">2011</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1016/j.physa.2011.05.032">Dynamic stability and thermodynamic characterization in an enzymatic reaction at the single molecule level</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán</div>
+  <div class="pub-venue listing-venue">Phys. A 390: 4038-4044</div>
+  <div class="pub-tags"><span class="tag">Thermodynamics &amp; energetics</span></div>
+</div>
+
+<div class="pub" data-index="44" data-categories="VGhlcm1vZHluYW1pY3MlMjAlMjYlMjBlbmVyZ2V0aWNz" data-listing-date-sort="1293861600000">
+  <div>
+    <span class="pub-year listing-date">2011</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1103/PhysRevE.83.041130">Irreversible thermodynamics in multiscale stochastic dynamical systems</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán and H. Qian</div>
+  <div class="pub-venue listing-venue">Phys. Rev. E 83: 041130</div>
+  <div class="pub-tags"><span class="tag">Thermodynamics &amp; energetics</span></div>
+</div>
+
+<div class="pub" data-index="45" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1293861600000">
+  <div>
+    <span class="pub-year listing-date">2011</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1016/B978-0-12-381270-4.00006-8">Numerical solution of the chemical master equation: uniqueness and stability of the stationary distribution for chemical networks, and mRNA bursting in a gene network with negative feedback</a>
+    
+  </div>
+  <div class="pub-authors listing-author">E. S. Zeron and M. Santillán</div>
+  <div class="pub-venue listing-venue">Meth. Enzymol. 487 C: 149-171</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="46" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1262325600000">
+  <div>
+    <span class="pub-year listing-date">2010</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.3389/fphys.2010.00022">Bistable behavior of the lac operon in E. coli when induced with a mixture of lactose and TMG</a>
+    
+  </div>
+  <div class="pub-authors listing-author">O. Díaz-Hernández and M. Santillán</div>
+  <div class="pub-venue listing-venue">Frontiers in Physiology 1: 22</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="47" data-categories="VGhlcm1vZHluYW1pY3MlMjAlMjYlMjBlbmVyZ2V0aWNz" data-listing-date-sort="1262325600000">
+  <div>
+    <span class="pub-year listing-date">2010</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1016/j.physa.2010.04.006">Thermodynamic performance vs. dynamic stability in an enzymatic reaction model</a>
+    
+  </div>
+  <div class="pub-authors listing-author">O. Díaz-Hernández, R. Páez-Hernández, and M. Santillán</div>
+  <div class="pub-venue listing-venue">Physica A 389: 3476-3483</div>
+  <div class="pub-tags"><span class="tag">Thermodynamics &amp; energetics</span></div>
+</div>
+
+<div class="pub" data-index="48" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1262325600000">
+  <div>
+    <span class="pub-year listing-date">2010</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1016/j.jtbi.2010.02.004">Distributions for negative-feedback-regulated stochastic gene expression: dimension reduction and numerical solution of the chemical master equation</a>
+    
+  </div>
+  <div class="pub-authors listing-author">E. S. Zeron and M. Santillán</div>
+  <div class="pub-venue listing-venue">J. Theor. Biol. 264: 377-385</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="49" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1262325600000">
+  <div>
+    <span class="pub-year listing-date">2010</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1016/j.jtbi.2009.12.005">Cycling expression and cooperative operator interaction in the trp operon of Escherichia coli</a>
+    
+  </div>
+  <div class="pub-authors listing-author">A. Hernández-Valdez, M. Santillán, and E. S. Zeron</div>
+  <div class="pub-venue listing-venue">J. Theor. Biol. 263: 340-352</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="50" data-categories="VGhlcm1vZHluYW1pY3MlMjAlMjYlMjBlbmVyZ2V0aWNz" data-listing-date-sort="1199167200000">
+  <div>
+    <span class="pub-year listing-date">2008</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1103/PhysRevE.78.061122">Dynamic stability vs thermodynamic performance in a simple model for a Brownian motor</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán and M. C. Mackey</div>
+  <div class="pub-venue listing-venue">Phys. Rev. E. 78: 061122</div>
+  <div class="pub-tags"><span class="tag">Thermodynamics &amp; energetics</span></div>
+</div>
+
+<div class="pub" data-index="51" data-categories="UGVyc3BlY3RpdmVzJTIwJTI2JTIwaGlzdG9yeQ==" data-listing-date-sort="1199167200000">
+  <div>
+    <span class="pub-year listing-date">2008</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1051/mmnp:2008057">Reflections on the origin, meaning, and future of Systems Biology</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán</div>
+  <div class="pub-venue listing-venue">Math. Model. Nat. Phenom. 3: 98-101</div>
+  <div class="pub-tags"><span class="tag">Perspectives &amp; history</span></div>
+</div>
+
+<div class="pub" data-index="52" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1199167200000">
+  <div>
+    <span class="pub-year listing-date">2008</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1051/mmnp:2008056">On the use of Hill functions in mathematical models of gene regulatory networks</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán</div>
+  <div class="pub-venue listing-venue">Math. Model. Nat. Phenom. 3: 85-97</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="53" data-categories="VGhlcm1vZHluYW1pY3MlMjAlMjYlMjBlbmVyZ2V0aWNz" data-listing-date-sort="1199167200000">
+  <div>
+    <span class="pub-year listing-date">2008</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1088/0143-0807/29/3/022">A formal derivation of the Gibbs entropy for classical systems following the Schrödinger quantum mechanical approach</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán, E. S. Zeron, and J. L. del Río-Correa</div>
+  <div class="pub-venue listing-venue">Eur. J. Phys. 29: 629-638</div>
+  <div class="pub-tags"><span class="tag">Thermodynamics &amp; energetics</span></div>
+</div>
+
+<div class="pub" data-index="54" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1199167200000">
+  <div>
+    <span class="pub-year listing-date">2008</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1098/rsif.2008.0086.focus">Quantitative approaches to the study of bistability in the lac operon of Escherichia coli</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán and M. C. Mackey</div>
+  <div class="pub-venue listing-venue">J. Roy. Soc. Interface 5 Suppl. 1: S29-S39</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="55" data-categories="UGh5c2lvbG9neSUyMCUyNiUyMG1lZGljaW5l" data-listing-date-sort="1199167200000">
+  <div>
+    <span class="pub-year listing-date">2008</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1016/j.physa.2008.02.046">Comparison of the energetic properties and the dynamical stability in a mathematical model of the stretch reflex</a>
+    
+  </div>
+  <div class="pub-authors listing-author">R. Páez-Hernández and M. Santillán</div>
+  <div class="pub-venue listing-venue">Physica A 387: 3574-3582</div>
+  <div class="pub-tags"><span class="tag">Physiology &amp; medicine</span></div>
+</div>
+
+<div class="pub" data-index="56" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1199167200000">
+  <div>
+    <span class="pub-year listing-date">2008</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1186/1752-0509-2-13">Comparative analysis of the complex transcription-factor gene regulatory networks of E. coli and S. cerevisiae</a>
+    
+  </div>
+  <div class="pub-authors listing-author">L. Guzmán-Vargas and M. Santillán</div>
+  <div class="pub-venue listing-venue">BMC Systems Biology 2: 13</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="57" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZSUyQ09zY2lsbGF0b3JzJTIwJTI2JTIwc3luY2hyb25pemF0aW9u" data-listing-date-sort="1199167200000">
+  <div>
+    <span class="pub-year listing-date">2008</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1371/journal.pone.0001561">A Proposed Mechanism for the Interaction of the Segmentation Clock and the Determination Front in Somitogenesis</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán and M. C. Mackey</div>
+  <div class="pub-venue listing-venue">PLoS ONE 3: e1561</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span><span class="tag">Oscillators &amp; synchronization</span></div>
+</div>
+
+<div class="pub" data-index="58" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1199167200000">
+  <div>
+    <span class="pub-year listing-date">2008</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1529/biophysj.107.118026">Bistable behaviour in a model of the lac operon in Escherichia coli with variable growth rate</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán</div>
+  <div class="pub-venue listing-venue">Biophys. J. 94: 2065-2081</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="59" data-categories="T3NjaWxsYXRvcnMlMjAlMjYlMjBzeW5jaHJvbml6YXRpb24=" data-listing-date-sort="1167631200000">
+  <div>
+    <span class="pub-year listing-date">2007</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1016/j.jtbi.2007.05.003">The segmentation clock in mice: interaction between the Wnt and Notch signalling pathways</a>
+    
+  </div>
+  <div class="pub-authors listing-author">J. G. Rodríguez-González, M. Santillán, A. C. Fowler, and M. C. Mackey</div>
+  <div class="pub-venue listing-venue">J. Theor. Biol. 248: 37-47</div>
+  <div class="pub-tags"><span class="tag">Oscillators &amp; synchronization</span></div>
+</div>
+
+<div class="pub" data-index="60" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1167631200000">
+  <div>
+    <span class="pub-year listing-date">2007</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1529/biophysj.106.101717">Origin of bistability in the lac operon</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán, M. C. Mackey, and E. S. Zeron</div>
+  <div class="pub-venue listing-venue">Biophys. J. 92: 3830-3842</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="61" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1167631200000">
+  <div>
+    <span class="pub-year listing-date">2007</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1063/1.2563191">Complex dynamic behaviour in simple gene regulatory networks</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán</div>
+  <div class="pub-venue listing-venue">AIP Conference Proceedings 885: 161-184 · Proceedings</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="62" data-categories="VGhlcm1vZHluYW1pY3MlMjAlMjYlMjBlbmVyZ2V0aWNz" data-listing-date-sort="1136095200000">
+  <div>
+    <span class="pub-year listing-date">2006</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1515/JNETDY.2006.008">Dynamic robustness and thermodynamic optimization in a non-endoreversible Curzon-Ahlborn engine</a>
+    
+  </div>
+  <div class="pub-authors listing-author">R. Páez-Hernández, F. Angulo-Brown, and M. Santillán</div>
+  <div class="pub-venue listing-venue">J. Non-equilib. Thermodyn. 31: 173-188</div>
+  <div class="pub-tags"><span class="tag">Thermodynamics &amp; energetics</span></div>
+</div>
+
+<div class="pub" data-index="63" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1136095200000">
+  <div>
+    <span class="pub-year listing-date">2006</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1007/s11538-005-9025-0">Analytical study of the multiplicity of regulatory mechanisms in the tryptophan operon</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán and E. S. Zeron</div>
+  <div class="pub-venue listing-venue">Bull. Math. Biol. 68: 343-359</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="64" data-categories="UGVyc3BlY3RpdmVzJTIwJTI2JTIwaGlzdG9yeQ==" data-listing-date-sort="1104559200000">
+  <div>
+    <span class="pub-year listing-date">2005</span>
+    
+      <span class="pub-title listing-title">Mathematics, biology, and physics: interactions and interdependence</span>
+    
+  </div>
+  <div class="pub-authors listing-author">M. C. Mackey and M. Santillán</div>
+  <div class="pub-venue listing-venue">Notices of the AMS 52: 832-846</div>
+  <div class="pub-tags"><span class="tag">Perspectives &amp; history</span></div>
+</div>
+
+<div class="pub" data-index="65" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1104559200000">
+  <div>
+    <span class="pub-year listing-date">2005</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1088/1478-3967/2/1/004">Dynamic behaviour of the B12 riboswitch</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán and M. C. Mackey</div>
+  <div class="pub-venue listing-venue">Phys. Biol. 2: 29-35</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="66" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1072936800000">
+  <div>
+    <span class="pub-year listing-date">2004</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1016/j.jtbi.2004.06.023">Dynamic influence of feedback enzyme inhibition and transcription attenuation on the tryptophan operon response to nutritional shifts</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán and E. S. Zeron</div>
+  <div class="pub-venue listing-venue">J. Theor. Biol. 231: 287-298</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="67" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1072936800000">
+  <div>
+    <span class="pub-year listing-date">2004</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1063/1.1689451">Dynamics and bistability in a reduced model of the lac operon</a>
+    
+  </div>
+  <div class="pub-authors listing-author">N. Yildirim, M. Santillán, Daisuke Horike, and M. C. Mackey</div>
+  <div class="pub-venue listing-venue">Chaos 14: 279-292</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="68" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1072936800000">
+  <div>
+    <span class="pub-year listing-date">2004</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1016/j.crvi.2003.11.009">Modeling operon dynamics: the tryptophan and lactose operons as paradigms</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. C. Mackey, M. Santillán, and N. Yildirim</div>
+  <div class="pub-venue listing-venue">CR Biologies 327: 211-224</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="69" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1072936800000">
+  <div>
+    <span class="pub-year listing-date">2004</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1016/S0006-3495(04)74202-2">Influence of catabolite repression and inducer exclusion on the bistable behavior of the lac operon</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán and M. C. Mackey</div>
+  <div class="pub-venue listing-venue">Biophys J. 86: 1282-1292</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="70" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="1072936800000">
+  <div>
+    <span class="pub-year listing-date">2004</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1016/S0006-3495(04)74085-0">Why the lysogenic state of phage lambda is so stable: A mathematical modeling approach</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán and M. C. Mackey</div>
+  <div class="pub-venue listing-venue">Biophys J. 86: 75-84</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="71" data-categories="UGh5c2lvbG9neSUyMCUyNiUyMG1lZGljaW5l" data-listing-date-sort="1041400800000">
+  <div>
+    <span class="pub-year listing-date">2003</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1016/S0022-5193(03)00097-3">Allometric scaling law in a simple oxygen exchanging system: possible implications on the biological allometric scaling laws</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán</div>
+  <div class="pub-venue listing-venue">J. Theor. Biol. 223: 249-257</div>
+  <div class="pub-tags"><span class="tag">Physiology &amp; medicine</span></div>
+</div>
+
+<div class="pub" data-index="72" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZSUyQ09zY2lsbGF0b3JzJTIwJTI2JTIwc3luY2hyb25pemF0aW9uJTJDUGh5c2lvbG9neSUyMCUyNiUyMG1lZGljaW5l" data-listing-date-sort="1041400800000">
+  <div>
+    <span class="pub-year listing-date">2003</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1016/S0022-5193(03)00016-X">A numeric study of the noise-induced tremor in a mathematical model of the stretch reflex</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán, R. Hernández-Pérez, and R. Delgado-Lezama</div>
+  <div class="pub-venue listing-venue">J. Theor. Biol. 222: 99-115</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span><span class="tag">Oscillators &amp; synchronization</span><span class="tag">Physiology &amp; medicine</span></div>
+</div>
+
+<div class="pub" data-index="73" data-categories="VGhlcm1vZHluYW1pY3MlMjAlMjYlMjBlbmVyZ2V0aWNz" data-listing-date-sort="1009864800000">
+  <div>
+    <span class="pub-year listing-date">2002</span>
+    
+      <span class="pub-title listing-title">On some connections between first order irreversible thermodynamics and finite-time thermodynamics</span>
+    
+  </div>
+  <div class="pub-authors listing-author">F. Angulo-Brown, L. A. Arias-Hernández, and M. Santillán</div>
+  <div class="pub-venue listing-venue">Rev. Mex. Fis. 48 Suppl. 1: 182-192</div>
+  <div class="pub-tags"><span class="tag">Thermodynamics &amp; energetics</span></div>
+</div>
+
+<div class="pub" data-index="74" data-categories="VGhlcm1vZHluYW1pY3MlMjAlMjYlMjBlbmVyZ2V0aWNz" data-listing-date-sort="978328800000">
+  <div>
+    <span class="pub-year listing-date">2001</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1088/0022-3727/34/13/318">Local stability analysis of an endoreversible Curzon-Ahlborn-Novikov engine working in a maximum-power-like regime</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán, G. Maya, and F. Angulo-Brown</div>
+  <div class="pub-venue listing-venue">J. Phys. D: Appl. Phys. 34: 2068-2072</div>
+  <div class="pub-tags"><span class="tag">Thermodynamics &amp; energetics</span></div>
+</div>
+
+<div class="pub" data-index="75" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="978328800000">
+  <div>
+    <span class="pub-year listing-date">2001</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1063/1.1336806">Dynamic behaviour in mathematical models of the tryptophan operon</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán, and M. C. Mackey</div>
+  <div class="pub-venue listing-venue">Chaos 11: (1) 261-268</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="76" data-categories="R2VuZSUyMHJlZ3VsYXRpb24lMjAlMjYlMjBub2lzZQ==" data-listing-date-sort="978328800000">
+  <div>
+    <span class="pub-year listing-date">2001</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1073/pnas.98.4.1364">Dynamic regulation of the tryptophan operon: A modeling study and comparison with experimental data</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán and M. C. Mackey</div>
+  <div class="pub-venue listing-venue">Proc. Natl. Acad. Sci. USA 98: (4) 1364-1369</div>
+  <div class="pub-tags"><span class="tag">Gene regulation &amp; noise</span></div>
+</div>
+
+<div class="pub" data-index="77" data-categories="VGhlcm1vZHluYW1pY3MlMjAlMjYlMjBlbmVyZ2V0aWNz" data-listing-date-sort="978328800000">
+  <div>
+    <span class="pub-year listing-date">2001</span>
+    
+      <span class="pub-title listing-title">Formalization of common power and efficiency definitions for energy-converting intracellular biochemical processes</span>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán, F. Angulo-Brown, and O. Chavoya-Aceves</div>
+  <div class="pub-venue listing-venue">Rev. Mex. Fis. 47: 158-161</div>
+  <div class="pub-tags"><span class="tag">Thermodynamics &amp; energetics</span></div>
+</div>
+
+<div class="pub" data-index="78" data-categories="UGh5c2lvbG9neSUyMCUyNiUyMG1lZGljaW5l" data-listing-date-sort="946706400000">
+  <div>
+    <span class="pub-year listing-date">2000</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1006/jtbi.2000.2149">Regulation of Platelet Production: The Normal Response to Perturbation and Cyclical Platelet Disease</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán, J. M. Mahaffy, J. Bélair, and M. C. Mackey</div>
+  <div class="pub-venue listing-venue">J. Theor. Biol. 206: 585-603</div>
+  <div class="pub-tags"><span class="tag">Physiology &amp; medicine</span></div>
+</div>
+
+<div class="pub" data-index="79" data-categories="VGhlcm1vZHluYW1pY3MlMjAlMjYlMjBlbmVyZ2V0aWNzJTJDUGh5c2lvbG9neSUyMCUyNiUyMG1lZGljaW5l" data-listing-date-sort="915170400000">
+  <div>
+    <span class="pub-year listing-date">1999</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1006/jtbi.1999.0946">A Thermodynamic Optimization Analysis of a Possible Relation between the Parameters that Determine the Energetics of Muscle Contraction in Steady State</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán</div>
+  <div class="pub-venue listing-venue">J. Theor Biol. 199: 105-112</div>
+  <div class="pub-tags"><span class="tag">Thermodynamics &amp; energetics</span><span class="tag">Physiology &amp; medicine</span></div>
+</div>
+
+<div class="pub" data-index="80" data-categories="UGVyc3BlY3RpdmVzJTIwJTI2JTIwaGlzdG9yeQ==" data-listing-date-sort="883634400000">
+  <div>
+    <span class="pub-year listing-date">1998</span>
+    
+      <span class="pub-title listing-title">The optimum weight of a baseball bat</span>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán</div>
+  <div class="pub-venue listing-venue">Rev. Mex. Fis. 44: 529-532</div>
+  <div class="pub-tags"><span class="tag">Perspectives &amp; history</span></div>
+</div>
+
+<div class="pub" data-index="81" data-categories="VGhlcm1vZHluYW1pY3MlMjAlMjYlMjBlbmVyZ2V0aWNz" data-listing-date-sort="883634400000">
+  <div>
+    <span class="pub-year listing-date">1998</span>
+    
+      <span class="pub-title listing-title">A variational approach to some properties of endorreversible heat engines</span>
+    
+  </div>
+  <div class="pub-authors listing-author">G. Ares de Parga and M. Santillán</div>
+  <div class="pub-venue listing-venue">Rev. Mex. Fis. 44: 373-376</div>
+  <div class="pub-tags"><span class="tag">Thermodynamics &amp; energetics</span></div>
+</div>
+
+<div class="pub" data-index="82" data-categories="VGhlcm1vZHluYW1pY3MlMjAlMjYlMjBlbmVyZ2V0aWNz" data-listing-date-sort="883634400000">
+  <div>
+    <span class="pub-year listing-date">1998</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1088/0143-0807/19/4/008">Black body radiation and the maximum entropy production regime</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán, G. Ares de Parga, and F. Angulo-Brown</div>
+  <div class="pub-venue listing-venue">Eur. J. Phys. 19: 361-369</div>
+  <div class="pub-tags"><span class="tag">Thermodynamics &amp; energetics</span></div>
+</div>
+
+<div class="pub" data-index="83" data-categories="VGhlcm1vZHluYW1pY3MlMjAlMjYlMjBlbmVyZ2V0aWNzJTJDUGh5c2lvbG9neSUyMCUyNiUyMG1lZGljaW5l" data-listing-date-sort="852098400000">
+  <div>
+    <span class="pub-year listing-date">1997</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1006/jtbi.1997.0526">A thermodynamic approach to the compromise between power and efficiency in muscle contraction</a>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán and F. Angulo-Brown</div>
+  <div class="pub-venue listing-venue">J. Theor. Biol. 189: 391-398</div>
+  <div class="pub-tags"><span class="tag">Thermodynamics &amp; energetics</span><span class="tag">Physiology &amp; medicine</span></div>
+</div>
+
+<div class="pub" data-index="84" data-categories="VGhlcm1vZHluYW1pY3MlMjAlMjYlMjBlbmVyZ2V0aWNz" data-listing-date-sort="852098400000">
+  <div>
+    <span class="pub-year listing-date">1997</span>
+    
+      <span class="pub-title listing-title">Some optimization criteria for biological systems in linear irreversible thermodynamics</span>
+    
+  </div>
+  <div class="pub-authors listing-author">M. Santillán, L. A. Arias-Hernández and F. Angulo-Brown</div>
+  <div class="pub-venue listing-venue">Il Nuovo Cimento 19D: 99-109</div>
+  <div class="pub-tags"><span class="tag">Thermodynamics &amp; energetics</span></div>
+</div>
+
+<div class="pub" data-index="85" data-categories="Q2VsbCUyMG1vdGlsaXR5JTIwJTI2JTIwcGFyYXNpdGVzJTJDUGVyc3BlY3RpdmVzJTIwJTI2JTIwaGlzdG9yeQ==" data-listing-date-sort="820476000000">
+  <div>
+    <span class="pub-year listing-date">1996</span>
+    
+      <span class="pub-title listing-title">Impact of new methodologies in the study of parasites</span>
+    
+  </div>
+  <div class="pub-authors listing-author">G. Ortega-Pierres, A. Alarcón, et al.</div>
+  <div class="pub-venue listing-venue">Gac. Med. Mex. 132: 475-517</div>
+  <div class="pub-tags"><span class="tag">Cell motility &amp; parasites</span><span class="tag">Perspectives &amp; history</span></div>
+</div>
+
+<div class="pub" data-index="86" data-categories="VGhlcm1vZHluYW1pY3MlMjAlMjYlMjBlbmVyZ2V0aWNz" data-listing-date-sort="788940000000">
+  <div>
+    <span class="pub-year listing-date">1995</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1007/BF02451604">Thermodynamic optimality in some biochemical reactions</a>
+    
+  </div>
+  <div class="pub-authors listing-author">F. Angulo-Brown, M. Santillán, and E. Calleja Quevedo</div>
+  <div class="pub-venue listing-venue">Il Nuovo Cimento 17D: 85-89</div>
+  <div class="pub-tags"><span class="tag">Thermodynamics &amp; energetics</span></div>
+</div>
+
+<div class="pub" data-index="87" data-categories="Q2VsbCUyMG1vdGlsaXR5JTIwJTI2JTIwcGFyYXNpdGVz" data-listing-date-sort="694245600000">
+  <div>
+    <span class="pub-year listing-date">1992</span>
+    
+      <a class="pub-title listing-title" href="https://doi.org/10.1002/cm.970220105">Dynamics of polar filament discharge and sporoplasm expulsion by microsporidian spores</a>
+    
+  </div>
+  <div class="pub-authors listing-author">E. Frixione, L. Ruiz, M. Santillán, L. V. de Vargas, J. M. Tejero, and A. H. Undeen</div>
+  <div class="pub-venue listing-venue">Cell Motil. Cytoskel. 22: 38-50</div>
+  <div class="pub-tags"><span class="tag">Cell motility &amp; parasites</span></div>
+</div>
+
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+
 
 
 </section>
@@ -382,7 +1440,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/moises-santillan\.github\.io");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -786,6 +1844,40 @@ ul.task-list li input[type="checkbox"] {
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© Moisés Santillán · Cinvestav Monterrey</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="http://scholar.google.com.mx/citations?hl=en&amp;user=GE_VKVkAAAAJ">
+<p>Google Scholar</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="http://orcid.org/0000-0001-8605-7451">
+<p>ORCID</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://moises-santillan.github.io/LabSite">
+<p>Lab site</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('.pub-authors').forEach(el => {
+  el.innerHTML = el.innerHTML.replace(/(Moisés Santillán|M\. Santillán)/g, '<strong>$1</strong>');
+});
+</script>
 
 
 

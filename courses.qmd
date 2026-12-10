@@ -1,9 +1,31 @@
 ---
-title: Courses
+title: Teaching
 ---
 
-Over time, I have taught the following courses. In the corresponding links you can find more information.
+I teach graduate courses in the MSc and PhD programs in Biomedical Engineering and Physics at Cinvestav Monterrey. Each course page has a description, the main topics and support material.
 
+::: card-grid
 
-* [Mathematical Biology](courses/mathematical_biology.qmd)
-* [Thermodynamics](courses/thermodynamics.qmd)
+::: tile
+[]{.bi .bi-graph-up}
+
+#### Mathematical Biology
+
+Nonlinear dynamics, bifurcations and the art of modeling, from bacterial growth to epidemics and neurons. Textbook: [*A Primer*](publications/books/primer.qmd).
+
+[Course page →](courses/mathematical_biology.qmd){.stretched}
+:::
+
+::: tile
+[]{.bi .bi-thermometer-half}
+
+#### Thermodynamics and Statistical Physics
+
+A unified view of thermodynamics and statistical physics, with chemical reactions and membrane transport. Full course notes in Spanish.
+
+[Course page →](courses/thermodynamics.qmd){.stretched}
+:::
+
+:::
+
+Want to see the ideas in action? Try the [interactive models](explore.qmd).

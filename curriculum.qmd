@@ -1,5 +1,17 @@
 ---
 title: "Curriculum Vitae"
+format:
+  html: default
+  typst:
+    output-file: Santillan-CV.pdf
+    papersize: us-letter
+    margin:
+      x: 2cm
+      y: 2cm
+format-links:
+  - format: typst
+    text: Download CV (PDF)
+    icon: file-pdf
 ---
 
 <span style="font-size:1.5em;">**Moisés Santillán Zerón**</span> \
@@ -11,11 +23,6 @@ title: "Curriculum Vitae"
 * Vía del Conocimiento 201, Parque de Investigación e Innovación Tecnológica, 66628 Apodaca NL, México
 * Tel: +52 81 11561740 x 4519
 * Email: [msantillan@cinvestav.mx](mailto:msantillan@cinvestav.mx)
-
-**Personal**
-
-* Birthdate: November 25th, 1969. 
-* Nationality: Mexican. 
 
 **Education**
 
@@ -39,7 +46,6 @@ title: "Curriculum Vitae"
 * 2010, Regular Associate, International Centre for Theoretical Physics, Applied Physics Section, Italy, September-November 2010. 
 * 2006, 2008, Visiting Researcher, University of Oxford, Mathematical Institute, UK, January 2006 and January 2008. 
 * 2007, Visiting Researcher, University of California Santa Barbara, Kavli Institute for Theoretical Physics, USA, July-August 2007. 
-* 2006, Visiting Researcher, University of Oxford, Mathematical Institute, UK, January 2006. 
 * 2002-2003, Visiting Scholar, McGill University, Department of Physiology, Canada, August 2002-July 2003. 
 * 1999, Research Fellow, McGill University, Department of Physiology, Canada, January-December 1999.
 
@@ -49,7 +55,7 @@ title: "Curriculum Vitae"
 * [Interface Focus](https://royalsocietypublishing.org/rsfs/pages/Editorial_Board), 2026-Present
 * [Mathematical Modelling of Natural Phenomena](https://www.mmnp-journal.org/about-the-journal/editorial-board), 2022-Present
 * [Lecture Notes in Mathematical Modelling in the Life Sciences](https://link.springer.com/series/10049) (Springer Book Series), 2014-Present
-* [In Silico Biology, 2012-Present](https://journals.sagepub.com/editorial-board/ISI?_gl=1*12aoujx*_up*MQ..*_ga*MTAyMzkwMzI0NS4xNzY4MjQ4Njc3*_ga_60R758KFDG*czE3NjgyNDg2NzckbzEkZzAkdDE3NjgyNDg2NzckajYwJGwwJGgxMzg4OTM1MDQ4)
+* [In Silico Biology](https://journals.sagepub.com/editorial-board/ISI), 2012-Present
 
 **Honors**
 
@@ -71,6 +77,8 @@ title: "Curriculum Vitae"
 
 **Links**
 
-* [Publons Profile](https://publons.com/researcher/324545/moises-santillan/)
+* [Full list of publications](publications/papers.qmd)
+
+* [Scopus Author Profile](https://www.scopus.com/authid/detail.uri?authorId=7003555999)
 * [Google Scholar Profile](http://scholar.google.com.mx/citations?hl=en&user=GE_VKVkAAAAJ)
 * [ORCID Profile](http://orcid.org/0000-0001-8605-7451)

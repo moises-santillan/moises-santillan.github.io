@@ -1,0 +1,19 @@
+```{=html}
+<div class="pub-list list">
+<% for (const item of items) { %>
+<div class="pub" <%= metadataAttrs(item) %>>
+  <div>
+    <span class="pub-year listing-date"><%= item.year %></span>
+    <% if (item.path) { %>
+      <a class="pub-title listing-title" href="<%- item.path %>"><%= item.title %></a>
+    <% } else { %>
+      <span class="pub-title listing-title"><%= item.title %></span>
+    <% } %>
+  </div>
+  <div class="pub-authors listing-author"><%= item.authors %></div>
+  <div class="pub-venue listing-venue"><%= item.venue %><% if (item.type === 'Proceedings') { %> · Proceedings<% } %></div>
+  <div class="pub-tags"><% for (const c of (item.categories || [])) { %><span class="tag"><%= c %></span><% } %></div>
+</div>
+<% } %>
+</div>
+```

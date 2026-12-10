@@ -2,13 +2,47 @@
 title: Books and Book Chapters
 ---
 
-### Book Chapters
+All three books belong to Springer's series *Lecture Notes on Mathematical Modelling in the Life Sciences*, on whose editorial board I have served since 2014. Click on a cover for a description, the table of contents and teaching material.
 
-* **Santillán, M.** (2025). Quantitative Insights into Glucose Regulation: A Review of Mathematical Modeling Efforts. in: Mori, Y., Perthame, B., Stevens, A. (eds.), Dynamics of Physiological Control. Lecture Notes on Mathematical Modelling in the Life Sciences. Springer, Cham. [DOI: 10.1007/978-3-031-82396-1_7](https://doi.org/10.1007/978-3-031-82396-1_7)
-* **M. Santillán** and E. Zavala (2024) Quantitative approaches in the life sciences, in B. Sriraman (ed.), Handbook of Visual, Experimental and Computational Mathematics, Springer. [DOI: 10.1007/978-3-030-93954-0_20-1](https://doi.org/10.1007/978-3-030-93954-0_20-1)
-* **M. Santillán** (2022) Systems Biology, Reference Module in Life Sciences, Elsevier. [DOI: 10.1016/B978-0-12-822563-9.00087-1](https://doi.org/10.1016/B978-0-12-822563-9.00087-1)
+::: book-row
 
-### Books
-* **M. Santillán,** *Mathematical Modeling for Life Sciences: A Primer,*  New York: Springer Nature (2027), [DOI: 10.1007/978-3-032-29264-3](https://doi.org/10.1007/978-3-032-29264-3)
-* M. C. Mackey, **M. Santillán**, M. Tyran-Kamińska, and E. S. Zeron, *Simple Mathematical Models of Gene Regulatory Dynamics,* New York: Springer (2016), [DOI: 10.1007/978-3-319-45318-7](http://doi.org/10.1007/978-3-319-45318-7)
-* **M. Santillán,** *Chemical Kinetics, Stochastic Processes, and Irreversible Thermodynamics,* New York: Springer (2014), [DOI: 10.1007/978-3-319-06689-9](http://doi.org/10.1007/978-3-319-06689-9)
+::: book-card
+```{=html}
+<a href="books/primer.html"><div class="cover c1"><div class="series">Lecture Notes on Mathematical Modelling in the Life Sciences</div><div class="ctitle">Mathematical Modeling for Life Sciences: A Primer</div><div class="cauthor">Moisés Santillán · 2027</div></div></a>
+```
+
+::: meta
+**M. Santillán** · Springer Nature (2027)\
+[DOI: 10.1007/978-3-032-29264-3](https://doi.org/10.1007/978-3-032-29264-3)
+:::
+:::
+
+::: book-card
+```{=html}
+<a href="books/gene-regulatory-dynamics.html"><div class="cover c2"><div class="series">Lecture Notes on Mathematical Modelling in the Life Sciences</div><div class="ctitle">Simple Mathematical Models of Gene Regulatory Dynamics</div><div class="cauthor">Mackey · Santillán · Tyran-Kamińska · Zeron · 2016</div></div></a>
+```
+
+::: meta
+M. C. Mackey, **M. Santillán**, M. Tyran-Kamińska, E. S. Zeron · Springer (2016)\
+[DOI: 10.1007/978-3-319-45318-7](https://doi.org/10.1007/978-3-319-45318-7)
+:::
+:::
+
+::: book-card
+```{=html}
+<a href="books/chemical-kinetics.html"><div class="cover c3"><div class="series">Lecture Notes on Mathematical Modelling in the Life Sciences</div><div class="ctitle">Chemical Kinetics, Stochastic Processes, and Irreversible Thermodynamics</div><div class="cauthor">Moisés Santillán · 2014</div></div></a>
+```
+
+::: meta
+**M. Santillán** · Springer (2014)\
+[DOI: 10.1007/978-3-319-06689-9](https://doi.org/10.1007/978-3-319-06689-9)
+:::
+:::
+
+:::
+
+## Book chapters
+
+* **M. Santillán** and E. Zavala (2026) Quantitative approaches in the life sciences, in B. Sriraman (ed.), *Handbook of Visual, Experimental and Computational Mathematics: Bridges through Data*, Springer, pp. 215–222. [DOI: 10.1007/978-3-032-16368-4_20](https://doi.org/10.1007/978-3-032-16368-4_20)
+* **M. Santillán** (2025) Quantitative insights into glucose regulation: a review of mathematical modeling efforts, in Y. Mori, B. Perthame, A. Stevens (eds.), *Dynamics of Physiological Control*, Lecture Notes on Mathematical Modelling in the Life Sciences, Springer, Cham. [DOI: 10.1007/978-3-031-82396-1_7](https://doi.org/10.1007/978-3-031-82396-1_7)
+* **M. Santillán** (2022) Systems biology, *Reference Module in Life Sciences*, Elsevier. [DOI: 10.1016/B978-0-12-822563-9.00087-1](https://doi.org/10.1016/B978-0-12-822563-9.00087-1)

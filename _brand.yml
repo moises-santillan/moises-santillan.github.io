@@ -1,0 +1,36 @@
+meta:
+  name: Moisés Santillán
+
+color:
+  palette:
+    ink: "#1b2a33"
+    teal: "#1f5f6b"
+    teal-light: "#e8f1f2"
+    terracotta: "#b8502f"
+    sand: "#f7f3ec"
+    slate: "#5b6b73"
+  foreground: ink
+  background: "#ffffff"
+  primary: teal
+  secondary: slate
+  light: sand
+  danger: terracotta
+
+typography:
+  fonts:
+    - family: Source Serif 4
+      source: google
+      weight: [400, 600, 700]
+    - family: Inter
+      source: google
+      weight: [400, 500, 600]
+  base:
+    family: Inter
+    line-height: 1.6
+  headings:
+    family: Source Serif 4
+    weight: 600
+    color: ink
+  link:
+    color: teal
+    decoration: none

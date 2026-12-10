@@ -1,0 +1,11 @@
+```{=html}
+<div class="essay-grid list">
+<% for (const item of items) { %>
+<a class="essay-card" href="<%- item.path %>" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" <%= metadataAttrs(item) %>>
+  <div class="essay-title listing-title"><%= item.title %></div>
+  <div class="essay-outlet listing-outlet"><%= item.outlet %></div>
+  <div class="pub-tags" style="margin-top:.4rem"><% for (const c of (item.categories || [])) { %><span class="tag" style="display:inline-block;font-size:.72rem;padding:.05rem .55rem;margin-right:.3rem;border-radius:999px;background:#f7f3ec;color:#b8502f"><%= c %></span><% } %></div>
+</a>
+<% } %>
+</div>
+```
