@@ -102,7 +102,7 @@
     "href": "courses.html",
     "title": "Teaching",
     "section": "",
-    "text": "I teach graduate courses in the MSc and PhD programs in Biomedical Engineering and Physics at Cinvestav Monterrey. Each course page has a description, the main topics and support material.\n\n\n\n\nMathematical Biology\nNonlinear dynamics, bifurcations and the art of modeling, from bacterial growth to epidemics and neurons. Textbook: A Primer.\nCourse page →\n\n\n\n\n\nThermodynamics and Statistical Physics\nA unified view of thermodynamics and statistical physics, with chemical reactions and membrane transport. Full course notes in Spanish.\nCourse page →\n\n\n\nWant to see the ideas in action? Try the interactive models."
+    "text": "I teach graduate courses in the MSc and PhD programs in Biomedical Engineering and Physics at Cinvestav Monterrey. Each course page has a description, the main topics and support material.\n\n\n\n\nMathematical Biology\nNonlinear dynamics, bifurcations and the art of modeling, from bacterial growth to epidemics and neurons. Textbook: A Primer.\nCourse page →\n\n\n\n\n\nThermodynamics and Statistical Physics\nEquilibrium and statistical thermodynamics, irreversible processes and stochastic dynamics, applied to biochemistry. Textbook: Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry (free online preprint).\nCourse page →\n\n\n\nWant to see the ideas in action? Try the interactive models."
   },
   {
     "objectID": "courses/mathematical_biology.html",
@@ -116,7 +116,56 @@
     "href": "courses/thermodynamics.html",
     "title": "Thermodynamics and Statistical Physics",
     "section": "",
-    "text": "Overview\nDesigned and updated for graduate students in the Biomedical Engineering and Physics program at Cinvestav Monterrey, this course explores one of the most challenging and rewarding disciplines in the physical sciences. The curriculum serves as a vital convergence point, integrating principles from thermodynamics, electrodynamics, classical mechanics, and quantum mechanics to understand the natural world through a statistical lens.\nLearning Objective\nThe primary goal of this course is to provide a unified conceptual framework, transforming disparate topics into a homogeneous body of knowledge. Moving beyond traditional textbook boundaries, this course is specifically crafted to bridge the gap between fundamental physics and its practical applications in the life sciences.\nKey Topics in the Curriculum\n\nUnified Fundamentals: A comprehensive review of core concepts using consistent notation and style to highlight the underlying coherence of thermodynamics and statistical physics (both classical and quantum).\nThermodynamics of Chemical Reactions: A specialized module focused on the energetic transformations behind chemical processes, essential for biomedical engineering.\nIonic Transport across Membranes: An in-depth study of the biophysical mechanisms of cellular transport, a critical topic for applying physics to biological systems.\n\nLearning Outcome\nBy the end of the course, students will have reinforced their mastery of thermodynamics and statistical physics. They will possess a robust toolkit for both current research and advanced academic evaluations, gaining the unique ability to apply the rigor of fundamental physics to the evolving challenges of biomedical engineering and life sciences.\nSupport Material\n\nCourse notes (in Spanish): Notas de Termodinámica y Fisica Estadística\nFurther reading: my book Chemical Kinetics, Stochastic Processes, and Irreversible Thermodynamics (Springer, 2014)."
+    "text": "Course textbook: Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry: Foundations for Graduate Students by Moisés Santillán. The book is a preprint (version 0.1), free to read online while it is being completed. DOI: 10.5281/zenodo.24986687\nRead the book online Course plans (Appendix E)"
+  },
+  {
+    "objectID": "courses/thermodynamics.html#overview",
+    "href": "courses/thermodynamics.html#overview",
+    "title": "Thermodynamics and Statistical Physics",
+    "section": "Overview",
+    "text": "Overview\nBiochemistry is, at bottom, the physics and chemistry of molecules that are few in number, crowded together in water, and kept far from equilibrium by a continuous supply of free energy. Understanding it takes more than the equilibrium thermodynamics of a physical-chemistry course. It also takes:\n\nstatistical mechanics, to see where free energies come from;\nchemical thermodynamics, in the form biochemists actually use it;\nthe theory of irreversible processes, to understand fluxes and dissipation;\nstochastic processes, for the small molecule numbers that are the rule inside a cell.\n\nThis course, and the book it follows, develops these foundations in a single, coherent account and in one notation, using molar quantities throughout as biochemists do, while keeping the molecular picture in view at every step."
+  },
+  {
+    "objectID": "courses/thermodynamics.html#a-unifying-thread-four-viewpoints",
+    "href": "courses/thermodynamics.html#a-unifying-thread-four-viewpoints",
+    "title": "Thermodynamics and Statistical Physics",
+    "section": "A unifying thread: four viewpoints",
+    "text": "A unifying thread: four viewpoints\nEach biochemical process is studied from four complementary angles:\n\nDeterministic chemical kinetics: rate equations for concentrations.\nStochastic kinetics: the chemical master equation for molecule numbers.\nThermodynamics: chemical potentials, free energies and entropy production.\nThe energy landscape: it explains why the other three agree, and what each one leaves out.\n\nThese descriptions are not rivals. Each is a projection of the same underlying physics, and the course shows explicitly where they agree and where each one fails."
+  },
+  {
+    "objectID": "courses/thermodynamics.html#topics",
+    "href": "courses/thermodynamics.html#topics",
+    "title": "Thermodynamics and Statistical Physics",
+    "section": "Topics",
+    "text": "Topics\nEquilibrium thermodynamics. Concepts and laws; fundamental equations, Legendre transforms, thermodynamic potentials, extremum principles and stability; mixtures, solutions and phase equilibria.\nStatistical physics. Classical and quantum statistical mechanics from the maximum-entropy principle; interacting systems and solutions (Debye–Hückel theory, the hydrophobic effect, pKa shifts); statistical mechanics of macromolecules: folding, the helix–coil transition and energy landscapes.\nThermodynamics of biochemical processes. Chemical equilibrium and the biochemical standard state; binding, cooperativity, allostery and calorimetry; self-assembly and lipid membranes; electrochemistry, membrane potentials and chemiosmosis.\nKinetics and irreversible thermodynamics. Chemical kinetics, detailed balance and rate theory; linear irreversible thermodynamics (entropy production, fluxes, forces and Onsager reciprocity); nonequilibrium steady states, and why a living cell, although stationary, is never at equilibrium.\nStochastic processes and thermodynamics. Markov processes and the master equation; the chemical master equation and Gillespie’s algorithm; Brownian motion, Langevin and Fokker–Planck equations; time-scale separation and coarse-graining; stochastic thermodynamics and fluctuation theorems.\nApplications. Enzymes, gene expression and its regulation, ion channels and membrane transport, and molecular motors."
+  },
+  {
+    "objectID": "courses/thermodynamics.html#course-plans",
+    "href": "courses/thermodynamics.html#course-plans",
+    "title": "Thermodynamics and Statistical Physics",
+    "section": "Course plans",
+    "text": "Course plans\nThe book contains more than one semester of material. Its Appendix E gives two 14-week plans of two 90-minute lectures per week, which can be taught separately or as a two-semester sequence:\n\nA. Thermodynamics and statistical mechanics for biochemists. A rigorous equilibrium foundation and a first look at nonequilibrium systems: Chapters 1–4, 6–12, the first half of 14, and 20.\nB. Nonequilibrium and stochastic thermodynamics of the cell. For students who already know equilibrium statistical mechanics: Chapters 13–23. Students complete a computational term project on one of the biological systems."
+  },
+  {
+    "objectID": "courses/thermodynamics.html#prerequisites",
+    "href": "courses/thermodynamics.html#prerequisites",
+    "title": "Thermodynamics and Statistical Physics",
+    "section": "Prerequisites",
+    "text": "Prerequisites\nMultivariable calculus, linear algebra, ordinary differential equations and elementary probability, together with an undergraduate course in physical chemistry or physics. No prior course in statistical mechanics or stochastic processes is needed; the less familiar mathematical tools are collected in Appendix B of the book."
+  },
+  {
+    "objectID": "courses/thermodynamics.html#learning-outcome",
+    "href": "courses/thermodynamics.html#learning-outcome",
+    "title": "Thermodynamics and Statistical Physics",
+    "section": "Learning outcome",
+    "text": "Learning outcome\nBy the end of the course, students will be able to move confidently between the thermodynamic, statistical, kinetic and stochastic descriptions of a biochemical system. They will be able to compute free energies, binding curves, fluxes, entropy production and noise, and to judge which description a given biological question calls for."
+  },
+  {
+    "objectID": "courses/thermodynamics.html#support-material",
+    "href": "courses/thermodynamics.html#support-material",
+    "title": "Thermodynamics and Statistical Physics",
+    "section": "Support material",
+    "text": "Support material\n\nTextbook: Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry. Each chapter has learning objectives, a summary, annotated further reading, exercises and computational exercises. Hints and answers to selected exercises are in Appendix D.\nSource and reference solutions: the book’s GitHub repository. Corrections and suggestions are welcome through its issue tracker.\nCourse notes in Spanish: Notas de Termodinámica y Física Estadística.\nFurther reading: my earlier monograph Chemical Kinetics, Stochastic Processes, and Irreversible Thermodynamics (Springer, 2014), where several of the book’s ideas were first developed."
   },
   {
     "objectID": "curriculum.html",
@@ -201,6 +250,13 @@
     "title": "Books and Book Chapters",
     "section": "",
     "text": "All three books belong to Springer’s series Lecture Notes on Mathematical Modelling in the Life Sciences, on whose editorial board I have served since 2014. Click on a cover for a description, the table of contents and teaching material."
+  },
+  {
+    "objectID": "publications/books.html#in-preparation",
+    "href": "publications/books.html#in-preparation",
+    "title": "Books and Book Chapters",
+    "section": "In preparation",
+    "text": "In preparation\n\nM. Santillán, Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry: Foundations for Graduate Students. Preprint, version 0.1 (2026), free to read online while it is being completed: read the book · DOI: 10.5281/zenodo.24986687. This is the textbook for my course Thermodynamics and Statistical Physics. Comments and corrections are welcome through the book’s issue tracker."
   },
   {
     "objectID": "publications/books.html#book-chapters",

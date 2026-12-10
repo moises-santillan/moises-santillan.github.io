@@ -21,7 +21,7 @@ Nonlinear dynamics, bifurcations and the art of modeling, from bacterial growth 
 
 #### Thermodynamics and Statistical Physics
 
-A unified view of thermodynamics and statistical physics, with chemical reactions and membrane transport. Full course notes in Spanish.
+Equilibrium and statistical thermodynamics, irreversible processes and stochastic dynamics, applied to biochemistry. Textbook: [*Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry*](https://moises-santillan.github.io/thermodynamics-biochemistry/) (free online preprint).
 
 [Course page →](courses/thermodynamics.qmd){.stretched}
 :::

@@ -41,6 +41,10 @@ M. C. Mackey, **M. Santillán**, M. Tyran-Kamińska, E. S. Zeron · Springer (20
 
 :::
 
+## In preparation
+
+* **M. Santillán**, *Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry: Foundations for Graduate Students*. Preprint, version 0.1 (2026), free to read online while it is being completed: [read the book](https://moises-santillan.github.io/thermodynamics-biochemistry/) · [DOI: 10.5281/zenodo.24986687](https://doi.org/10.5281/zenodo.24986687). This is the textbook for my course [Thermodynamics and Statistical Physics](../courses/thermodynamics.qmd). Comments and corrections are welcome through the book's [issue tracker](https://github.com/moises-santillan/thermodynamics-biochemistry/issues).
+
 ## Book chapters
 
 * **M. Santillán** and E. Zavala (2026) Quantitative approaches in the life sciences, in B. Sriraman (ed.), *Handbook of Visual, Experimental and Computational Mathematics: Bridges through Data*, Springer, pp. 215–222. [DOI: 10.1007/978-3-032-16368-4_20](https://doi.org/10.1007/978-3-032-16368-4_20)

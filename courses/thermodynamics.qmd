@@ -1,26 +1,68 @@
 ---
 title: Thermodynamics and Statistical Physics
+subtitle: "Graduate course · MSc and PhD in Biomedical Engineering and Physics, Cinvestav Monterrey"
 ---
 
-**Overview**
+::: selected-pub
+**Course textbook:** [*Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry: Foundations for Graduate Students*](https://moises-santillan.github.io/thermodynamics-biochemistry/) by Moisés Santillán. The book is a preprint (version 0.1), free to read online while it is being completed. [DOI: 10.5281/zenodo.24986687](https://doi.org/10.5281/zenodo.24986687)
 
-Designed and updated for graduate students in the Biomedical Engineering and Physics program at Cinvestav Monterrey, this course explores one of the most challenging and rewarding disciplines in the physical sciences. The curriculum serves as a vital convergence point, integrating principles from thermodynamics, electrodynamics, classical mechanics, and quantum mechanics to understand the natural world through a statistical lens.
+[Read the book online](https://moises-santillan.github.io/thermodynamics-biochemistry/){.btn .btn-primary .btn-sm} [Course plans (Appendix E)](https://moises-santillan.github.io/thermodynamics-biochemistry/appendices/E-course-plans.html){.btn .btn-outline-primary .btn-sm}
+:::
 
-**Learning Objective**
+## Overview
 
-The primary goal of this course is to provide a unified conceptual framework, transforming disparate topics into a homogeneous body of knowledge. Moving beyond traditional textbook boundaries, this course is specifically crafted to bridge the gap between fundamental physics and its practical applications in the life sciences.
+Biochemistry is, at bottom, the physics and chemistry of molecules that are few in number, crowded together in water, and kept far from equilibrium by a continuous supply of free energy. Understanding it takes more than the equilibrium thermodynamics of a physical-chemistry course. It also takes:
 
-**Key Topics in the Curriculum**
+* statistical mechanics, to see where free energies come from;
+* chemical thermodynamics, in the form biochemists actually use it;
+* the theory of irreversible processes, to understand fluxes and dissipation;
+* stochastic processes, for the small molecule numbers that are the rule inside a cell.
 
-* **Unified Fundamentals**: A comprehensive review of core concepts using consistent notation and style to highlight the underlying coherence of thermodynamics and statistical physics (both classical and quantum).
-* **Thermodynamics of Chemical Reactions**: A specialized module focused on the energetic transformations behind chemical processes, essential for biomedical engineering.
-* **Ionic Transport across Membranes**: An in-depth study of the biophysical mechanisms of cellular transport, a critical topic for applying physics to biological systems.
+This course, and the book it follows, develops these foundations in a single, coherent account and in one notation, using molar quantities throughout as biochemists do, while keeping the molecular picture in view at every step.
 
-**Learning Outcome**
+## A unifying thread: four viewpoints
 
-By the end of the course, students will have reinforced their mastery of thermodynamics and statistical physics. They will possess a robust toolkit for both current research and advanced academic evaluations, gaining the unique ability to apply the rigor of fundamental physics to the evolving challenges of biomedical engineering and life sciences.
+Each biochemical process is studied from four complementary angles:
 
-**Support Material**
+1. **Deterministic chemical kinetics**: rate equations for concentrations.
+2. **Stochastic kinetics**: the chemical master equation for molecule numbers.
+3. **Thermodynamics**: chemical potentials, free energies and entropy production.
+4. **The energy landscape**: it explains why the other three agree, and what each one leaves out.
 
-* Course notes (in Spanish): [Notas de Termodinámica y Fisica Estadística](https://moises-santillan.github.io/TermoNotas/)
-* Further reading: my book [*Chemical Kinetics, Stochastic Processes, and Irreversible Thermodynamics*](../publications/books/chemical-kinetics.qmd) (Springer, 2014).
+These descriptions are not rivals. Each is a projection of the same underlying physics, and the course shows explicitly where they agree and where each one fails.
+
+## Topics
+
+**Equilibrium thermodynamics.** Concepts and laws; fundamental equations, Legendre transforms, thermodynamic potentials, extremum principles and stability; mixtures, solutions and phase equilibria.
+
+**Statistical physics.** Classical and quantum statistical mechanics from the maximum-entropy principle; interacting systems and solutions (Debye–Hückel theory, the hydrophobic effect, p*K*~a~ shifts); statistical mechanics of macromolecules: folding, the helix–coil transition and energy landscapes.
+
+**Thermodynamics of biochemical processes.** Chemical equilibrium and the biochemical standard state; binding, cooperativity, allostery and calorimetry; self-assembly and lipid membranes; electrochemistry, membrane potentials and chemiosmosis.
+
+**Kinetics and irreversible thermodynamics.** Chemical kinetics, detailed balance and rate theory; linear irreversible thermodynamics (entropy production, fluxes, forces and Onsager reciprocity); nonequilibrium steady states, and why a living cell, although stationary, is never at equilibrium.
+
+**Stochastic processes and thermodynamics.** Markov processes and the master equation; the chemical master equation and Gillespie's algorithm; Brownian motion, Langevin and Fokker–Planck equations; time-scale separation and coarse-graining; stochastic thermodynamics and fluctuation theorems.
+
+**Applications.** Enzymes, gene expression and its regulation, ion channels and membrane transport, and molecular motors.
+
+## Course plans
+
+The book contains more than one semester of material. Its [Appendix E](https://moises-santillan.github.io/thermodynamics-biochemistry/appendices/E-course-plans.html) gives two 14-week plans of two 90-minute lectures per week, which can be taught separately or as a two-semester sequence:
+
+* **A. Thermodynamics and statistical mechanics for biochemists.** A rigorous equilibrium foundation and a first look at nonequilibrium systems: Chapters 1–4, 6–12, the first half of 14, and 20.
+* **B. Nonequilibrium and stochastic thermodynamics of the cell.** For students who already know equilibrium statistical mechanics: Chapters 13–23. Students complete a computational term project on one of the biological systems.
+
+## Prerequisites
+
+Multivariable calculus, linear algebra, ordinary differential equations and elementary probability, together with an undergraduate course in physical chemistry or physics. No prior course in statistical mechanics or stochastic processes is needed; the less familiar mathematical tools are collected in Appendix B of the book.
+
+## Learning outcome
+
+By the end of the course, students will be able to move confidently between the thermodynamic, statistical, kinetic and stochastic descriptions of a biochemical system. They will be able to compute free energies, binding curves, fluxes, entropy production and noise, and to judge which description a given biological question calls for.
+
+## Support material
+
+* **Textbook:** [*Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry*](https://moises-santillan.github.io/thermodynamics-biochemistry/). Each chapter has learning objectives, a summary, annotated further reading, exercises and computational exercises. Hints and answers to selected exercises are in Appendix D.
+* **Source and reference solutions:** the book's [GitHub repository](https://github.com/moises-santillan/thermodynamics-biochemistry). Corrections and suggestions are welcome through its [issue tracker](https://github.com/moises-santillan/thermodynamics-biochemistry/issues).
+* **Course notes in Spanish:** [Notas de Termodinámica y Física Estadística](https://moises-santillan.github.io/TermoNotas/).
+* **Further reading:** my earlier monograph [*Chemical Kinetics, Stochastic Processes, and Irreversible Thermodynamics*](../publications/books/chemical-kinetics.qmd) (Springer, 2014), where several of the book's ideas were first developed.
